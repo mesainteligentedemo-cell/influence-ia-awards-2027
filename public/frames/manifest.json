@@ -1,0 +1,9 @@
+{
+  "video": "/video/victor-ia-hero.mp4",
+  "frame_count": 361,
+  "frame_pattern": "/frames/frame-{n:0004}.webp",
+  "format": "webp",
+  "width": 1280,
+  "first_frame": "/frames/frame-0001.webp",
+  "last_frame": "/frames/frame-0361.webp"
+}

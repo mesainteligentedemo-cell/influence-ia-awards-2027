@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+.vercel
+.turbo
+next-env.d.ts
+
+certificates
+
+# Source videos (large binary files, not used in prod build)
+public/video/
