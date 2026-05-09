@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Víctor·IA · Portal de Clientes — Demo standalone</title>
+<style>
+  /* ─────────────────────────────────────────────────────────
+     BRAND TOKENS · Víctor·IA
+     ───────────────────────────────────────────────────────── */
+  :root {
+    --void: #000000;
+    --void-2: #050708;
+    --deep-teal: #103040;
+    --teal-deep: #002020;
+    --cyan: #00F0FF;
+    --cyan-pale: #A0F0F0;
+    --cyan-rim: #80E0E0;
+    --bone: #E8F2F0;
+    --bone-dim: #B5C8C8;
+    --dim: #5C6868;
+    --line: rgba(232,242,240,0.10);
+    --line-strong: rgba(232,242,240,0.22);
+    --magenta: #FF2EC4;
+    --serif: "Times New Roman", Georgia, serif;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--void);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-weight: 350;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--cyan); color: var(--void); }
+  button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+  input { font: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* fondo grid + glows */
+  .bg-fx {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .bg-fx .grid {
+    position: absolute; inset: 0; opacity: 0.18;
+    background-image:
+      linear-gradient(to right, rgba(232,242,240,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(232,242,240,0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 80%);
+  }
+  .bg-fx .glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(0,240,255,0.10), transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,46,196,0.08), transparent 55%);
+  }
+  #app { position: relative; z-index: 1; min-height: 100vh; }
+
+  /* utilidades */
+  .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.32em; font-size: 10px; color: var(--bone-dim); }
+  .mono-sm { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.28em; font-size: 9px; color: var(--bone-dim); }
+  .serif-italic { font-family: var(--serif); font-style: italic; }
+  .pulse-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan); animation: pulseDot 1.6s var(--ease-luxe) infinite;
+  }
+  @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.15); } }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .panel-h {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px;
+  }
+  .panel-title {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.36em; color: var(--bone);
+  }
+  .panel-sub { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em; color: var(--bone-dim); margin-top: 4px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 9999px; border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 9999px; display: inline-block; }
+  .dot.cyan { background: var(--cyan); }
+  .dot.cyan-pale { background: var(--cyan-pale); }
+  .dot.magenta { background: var(--magenta); }
+  .dot.bone { background: var(--bone); }
+  .dot.bone-dim { background: var(--bone-dim); }
+
+  .progress {
+    position: relative; height: 3px; width: 100%; border-radius: 9999px;
+    background: var(--line); overflow: hidden;
+  }
+  .progress > i {
+    position: absolute; inset: 0 auto 0 0; width: 0%;
+    background: var(--cyan);
+    transition: width 700ms var(--ease-luxe);
+  }
+  .progress.bone > i { background: var(--bone); }
+  .progress.magenta > i { background: var(--magenta); }
+  .progress.cyan-pale > i { background: var(--cyan-pale); }
+
+  .progress-row {
+    display: flex; justify-content: space-between; font-family: var(--mono);
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em;
+    color: var(--bone-dim); margin-bottom: 6px;
+  }
+
+  /* ─── LOGIN ─── */
+  .login-wrap {
+    display: grid; place-items: center; min-height: 100vh; padding: 60px 24px;
+  }
+  .login-card {
+    width: 100%; max-width: 460px;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(14px);
+    padding: 32px;
+    animation: fadeUp 0.8s var(--ease-luxe);
+  }
+  .login-head { text-align: center; margin-bottom: 32px; display:flex; flex-direction: column; align-items: center; gap: 14px; }
+  .login-head h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 400; margin: 0;
+    font-size: clamp(34px, 6vw, 52px); line-height: 0.95; letter-spacing: -0.02em;
+    color: var(--bone);
+  }
+  .login-head h1 em { color: var(--cyan); font-style: italic; }
+
+  label.field { display: block; margin-bottom: 16px; }
+  label.field span { display: block; }
+  input[type="email"], input[type="password"], input[type="text"] {
+    margin-top: 8px; width: 100%; padding: 13px 16px;
+    background: rgba(0,0,0,0.4); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--bone); font-size: 14px;
+    transition: border-color 200ms;
+  }
+  input:focus { outline: none; border-color: var(--cyan); }
+  input::placeholder { color: var(--dim); }
+
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 24px; border-radius: 9999px;
+    background: var(--cyan); color: var(--void);
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.32em;
+    transition: background 200ms;
+    margin-top: 10px;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--cyan-pale); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .demo-list { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .demo-list h4 { margin: 0 0 14px; }
+  .demo-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border: 1px solid rgba(232,242,240,0.06); border-radius: 8px;
+    margin-bottom: 8px; transition: all 180ms; width: 100%; text-align: left;
+  }
+  .demo-row:hover { border-color: var(--cyan); background: rgba(0,240,255,0.04); }
+  .demo-row .who { color: var(--bone); font-size: 13px; }
+  .demo-row .em { font-family: var(--mono); font-size: 10px; color: var(--bone-dim); text-transform: lowercase; letter-spacing: 0; }
+
+  .err {
+    background: rgba(255,46,196,0.10); border: 1px solid rgba(255,46,196,0.4);
+    color: var(--magenta); padding: 10px 12px; border-radius: 8px;
+    font-family: var(--mono); font-size: 11px; margin-top: 14px;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: sticky; top: 0; z-index: 30; height: 56px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 100%; max-width: 1400px; margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .b-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .btn-ghost {
+    padding: 7px 14px; border-radius: 9999px; border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em;
+    color: var(--bone-dim); transition: all 200ms;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .avatar {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(255,46,196,0.2));
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    color: var(--bone); border: 1px solid var(--line);
+  }
+
+  /* ─── DASHBOARD ─── */
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 40px); }
+  .dash-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+  .dash-head h1 { font-size: clamp(28px, 4vw, 48px); margin: 8px 0 6px; font-weight: 500; line-height: 1.1; color: var(--bone); }
+  .dash-head p { color: var(--bone-dim); margin: 0; max-width: 60ch; font-size: 15px; }
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(80px, 1fr)); gap: 16px;
+    border: 1px solid var(--line); background: rgba(0,0,0,0.5); border-radius: 16px; padding: 18px;
+    backdrop-filter: blur(10px);
+  }
+  .stat-label { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.32em; color: var(--bone-dim); }
+  .stat-value { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1; margin-top: 6px; color: var(--bone); }
+  .stat-value.cyan { color: var(--cyan); }
+  .stat-sub { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.24em; color: var(--dim); margin-top: 4px; }
+
+  .grid-cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .grid-cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .grid-cards { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    display: flex; flex-direction: column; gap: 18px; padding: 24px;
+    border: 1px solid var(--line); background: rgba(0,0,0,0.45); border-radius: 18px;
+    backdrop-filter: blur(10px); transition: all 250ms;
+    cursor: pointer; height: 100%;
+    animation: fadeUp 0.6s var(--ease-luxe) backwards;
+  }
+  .card:hover { border-color: rgba(0,240,255,0.6); background: rgba(0,240,255,0.03); }
+  .card-head { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
+  .card-title { color: var(--bone); font-size: 17px; font-weight: 500; line-height: 1.2; margin: 8px 0 0; }
+  .card-desc { color: var(--bone-dim); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-grid {
+    display: flex; justify-content: space-between; gap: 12px; font-size: 13px;
+  }
+  .card-foot {
+    border-top: 1px solid var(--line); padding-top: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ─── PROJECT DETAIL ─── */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 24px; transition: color 200ms; cursor: pointer;
+  }
+  .back-link:hover { color: var(--cyan); }
+
+  .hero {
+    border: 1px solid var(--line); background: rgba(0,0,0,0.5); border-radius: 24px;
+    padding: 32px; backdrop-filter: blur(14px);
+  }
+  @media (min-width: 768px) { .hero { padding: 44px; } }
+  .hero-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 20px; }
+  .hero h1 { margin: 12px 0 12px; font-size: clamp(24px, 4vw, 44px); font-weight: 500; line-height: 1.1; color: var(--bone); }
+  .hero-progress { display: grid; gap: 32px; margin-top: 32px; align-items: end; }
+  @media (min-width: 768px) { .hero-progress { grid-template-columns: 2fr 3fr; } }
+  .big-pct {
+    font-family: var(--serif); font-style: italic; line-height: 0.9;
+    font-size: clamp(54px, 9vw, 96px); color: var(--cyan); margin: 6px 0 0;
+  }
+
+  .stat-quad {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;
+  }
+  @media (min-width: 600px) { .stat-quad { grid-template-columns: repeat(4, 1fr); } }
+
+  .layout-detail { display: grid; gap: 22px; margin-top: 28px; }
+  @media (min-width: 1024px) { .layout-detail { grid-template-columns: 1.15fr 1fr; } }
+
+  /* timeline */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+    width: 1px; background: var(--line);
+  }
+  .ph { position: relative; padding-left: 28px; margin-bottom: 22px; }
+  .ph:last-child { margin-bottom: 0; }
+  .ph-dot {
+    position: absolute; left: 0; top: 4px; width: 14px; height: 14px;
+    border-radius: 9999px; background: rgba(232,242,240,0.15);
+    box-shadow: 0 0 0 3px var(--void);
+  }
+  .ph.completado .ph-dot { background: rgba(0,240,255,0.9); }
+  .ph.en-curso .ph-dot { background: var(--cyan-pale); }
+  .ph-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ph-row .name { font-size: 14px; color: var(--bone); font-weight: 500; }
+
+  /* milestones */
+  .ms { padding: 14px; border: 1px solid var(--line); background: rgba(0,0,0,0.3);
+        border-radius: 12px; margin-bottom: 14px; }
+  .ms:last-child { margin-bottom: 0; }
+  .ms-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ms-name { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--bone); }
+
+  /* deliverables */
+  .deliv { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); gap: 12px; }
+  .deliv:last-child { border-bottom: 0; }
+  .deliv .name { color: var(--bone); font-size: 14px; }
+  .badge {
+    padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+  }
+  .badge.aprobado { color: var(--cyan); border-color: rgba(0,240,255,0.5); }
+  .badge.en-revision { color: var(--cyan-pale); border-color: rgba(160,240,240,0.5); }
+  .badge.borrador { color: var(--bone-dim); }
+
+  /* team */
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .member {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    border: 1px solid var(--line); background: rgba(0,0,0,0.3); border-radius: 12px;
+  }
+  .member .name { color: var(--bone); font-size: 14px; }
+  .member .role { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em; color: var(--bone-dim); }
+
+  /* activity feed */
+  .feed-form {
+    display: flex; gap: 8px; padding: 12px;
+    border: 1px solid var(--line); background: rgba(0,0,0,0.4); border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .feed-form input {
+    flex: 1; padding: 9px 12px; background: rgba(0,0,0,0.45);
+    border: 1px solid var(--line); border-radius: 8px; color: var(--bone); font-size: 14px;
+  }
+  .feed-send {
+    padding: 9px 18px; background: var(--cyan); color: var(--void);
+    border-radius: 8px; font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.28em;
+    transition: background 200ms;
+  }
+  .feed-send:hover:not(:disabled) { background: var(--cyan-pale); }
+  .feed-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .feed { max-height: 540px; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 12px; }
+  .feed::-webkit-scrollbar { width: 4px; }
+  .feed::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
+
+  .ev {
+    position: relative; display: flex; gap: 12px; padding: 12px;
+    border: 1px solid var(--line); background: rgba(0,0,0,0.3); border-radius: 12px;
+    transition: box-shadow 800ms;
+    animation: slideIn 0.5s var(--ease-luxe);
+  }
+  .ev.pulse { box-shadow: 0 0 0 1px currentColor, 0 0 28px -4px currentColor; }
+  .ev .bar { width: 3px; height: 14px; border-radius: 2px; flex-shrink: 0; margin-top: 5px; }
+  .ev.deploy { color: var(--cyan); } .ev.deploy .bar { background: var(--cyan); }
+  .ev.commit { color: var(--bone); } .ev.commit .bar { background: var(--bone); }
+  .ev.design { color: var(--magenta); } .ev.design .bar { background: var(--magenta); }
+  .ev.review { color: var(--cyan-rim); } .ev.review .bar { background: var(--cyan-rim); }
+  .ev.milestone { color: var(--cyan-pale); } .ev.milestone .bar { background: var(--cyan-pale); }
+  .ev.comment { color: var(--bone-dim); } .ev.comment .bar { background: var(--bone-dim); }
+  .ev.system { color: var(--dim); } .ev.system .bar { background: var(--dim); }
+
+  .ev .actor { color: var(--bone); font-size: 14px; font-weight: 400; }
+  .ev .msg { color: var(--bone-dim); font-size: 13.5px; margin-top: 4px; }
+  .ev .meta { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.32em; color: var(--dim); margin-top: 6px; }
+  .ev-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .ev-time { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em; color: var(--dim); }
+
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .footer-bar {
+    margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.32em;
+    color: var(--dim);
+  }
+
+  .empty {
+    border: 1px dashed var(--line); padding: 24px; border-radius: 12px;
+    text-align: center; font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.28em; color: var(--bone-dim);
+  }
+
+  .verticals-strip {
+    display: inline-block; font-family: var(--mono); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.32em; color: var(--bone-dim);
+  }
+</style>
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="glow"></div>
+  </div>
+
+  <div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   PORTAL DE CLIENTES · Demo standalone · Vanilla JS
+   ═══════════════════════════════════════════════════════════════════ */
+
+const VERTICAL_LABEL = {
+  cine: "Cine 3.0",
+  arquitectura: "Arquitectura",
+  ecosistema: "Ecosistema",
+  ingenieria: "Ingeniería",
+  executive: "Executive",
+};
+const STATUS_LABEL = {
+  "planificacion": "Planificación",
+  "en-curso": "En curso",
+  "en-revision": "En revisión",
+  "lanzamiento": "Lanzamiento",
+  "completado": "Completado",
+};
+function statusTone(s) {
+  return ({
+    "planificacion": { dot: "bone-dim", color: "var(--bone-dim)" },
+    "en-curso":      { dot: "cyan",     color: "var(--cyan)" },
+    "en-revision":   { dot: "cyan-pale",color: "var(--cyan-pale)" },
+    "lanzamiento":   { dot: "magenta",  color: "var(--magenta)" },
+    "completado":    { dot: "bone",     color: "var(--bone)" },
+  })[s];
+}
+
+function uid(p="id") { return p + "_" + Math.random().toString(36).slice(2,9); }
+function fmtDate(iso) { return new Date(iso).toLocaleDateString("es-MX", { day:"numeric", month:"short" }); }
+function fmtRel(ts) {
+  const d = Date.now() - ts;
+  if (d < 60_000) return "ahora";
+  const m = Math.floor(d/60_000); if (m<60) return `hace ${m} min`;
+  const h = Math.floor(m/60); if (h<24) return `hace ${h} h`;
+  return `hace ${Math.floor(h/24)} d`;
+}
+function fmtCurrency(n, cur) {
+  return new Intl.NumberFormat("es-MX", { style:"currency", currency:cur, maximumFractionDigits:0 }).format(n);
+}
+function daysFromNow(d) { const t = new Date(); t.setDate(t.getDate()+d); return t.toISOString(); }
+
+const CLIENTS = [
+  { id:"c_aurora", name:"Aurora Holding", email:"ana@aurora.mx",   password:"aurora2026" },
+  { id:"c_helios", name:"Helios Group",   email:"carlos@helios.com", password:"helios2026" },
+  { id:"c_demo",   name:"Demo · Showcase", email:"demo@cliente.com", password:"demo" },
+];
+
+function seedProjects() {
+  return [
+    {
+      id:"p_aurora_brand", slug:"aurora-rebrand",
+      name:"Aurora · Rebrand inmersivo",
+      client:"Aurora Holding", clientId:"c_aurora",
+      vertical:"cine", status:"en-curso", progress:62,
+      startDate:daysFromNow(-48), endDate:daysFromNow(34),
+      description:"Sistema de identidad cinemática · key visuals 8K, motion logo y site immersive con scroll-driven shaders.",
+      budget:{total:1850000,consumed:1120400,currency:"MXN"},
+      hours:{total:640,consumed:412},
+      phases:[
+        {id:"ph_1",name:"Discovery",status:"completado",startDate:daysFromNow(-48),endDate:daysFromNow(-32),progress:100},
+        {id:"ph_2",name:"Concept & Direction",status:"completado",startDate:daysFromNow(-32),endDate:daysFromNow(-18),progress:100},
+        {id:"ph_3",name:"Diseño & Prototipo",status:"en-curso",startDate:daysFromNow(-18),endDate:daysFromNow(6),progress:72},
+        {id:"ph_4",name:"Producción · Cine 3.0",status:"en-curso",startDate:daysFromNow(-8),endDate:daysFromNow(20),progress:28},
+        {id:"ph_5",name:"QA & Launch",status:"pendiente",startDate:daysFromNow(20),endDate:daysFromNow(34),progress:0},
+      ],
+      milestones:[
+        {id:"m_1",name:"Aprobación key visual",dueDate:daysFromNow(2),progress:92,status:"en-curso"},
+        {id:"m_2",name:"Render 8K master",dueDate:daysFromNow(11),progress:40,status:"en-curso"},
+        {id:"m_3",name:"Beta site immersive",dueDate:daysFromNow(18),progress:18,status:"en-curso"},
+        {id:"m_4",name:"Launch privado",dueDate:daysFromNow(33),progress:0,status:"pendiente"},
+      ],
+      team:[
+        {name:"Víctor Mendoza",role:"Creative Director",initials:"VM"},
+        {name:"Sofía Reyes",role:"Lead Designer",initials:"SR"},
+        {name:"Iván Cobos",role:"WebGL Engineer",initials:"IC"},
+        {name:"Lucía Padilla",role:"Producer",initials:"LP"},
+      ],
+      deliverables:[
+        {id:"d_1",name:"Brandbook v2.pdf",type:"PDF",status:"aprobado",date:daysFromNow(-12)},
+        {id:"d_2",name:"Key visual · 01.exr",type:"EXR",status:"en-revision",date:daysFromNow(-3)},
+        {id:"d_3",name:"Motion logo · master.mov",type:"MOV",status:"borrador",date:daysFromNow(-1)},
+      ],
+      events:[],
+    },
+    {
+      id:"p_aurora_app", slug:"aurora-app",
+      name:"Aurora · App ejecutiva",
+      client:"Aurora Holding", clientId:"c_aurora",
+      vertical:"ingenieria", status:"en-revision", progress:84,
+      startDate:daysFromNow(-92), endDate:daysFromNow(14),
+      description:"Cockpit ejecutivo con paneles en tiempo real, OAuth corporativo y reportes generativos por LLM.",
+      budget:{total:980000,consumed:866200,currency:"MXN"},
+      hours:{total:480,consumed:412},
+      phases:[
+        {id:"ph_1",name:"Discovery",status:"completado",startDate:daysFromNow(-92),endDate:daysFromNow(-78),progress:100},
+        {id:"ph_2",name:"Arquitectura",status:"completado",startDate:daysFromNow(-78),endDate:daysFromNow(-58),progress:100},
+        {id:"ph_3",name:"Implementación",status:"completado",startDate:daysFromNow(-58),endDate:daysFromNow(-12),progress:100},
+        {id:"ph_4",name:"QA & UAT",status:"en-curso",startDate:daysFromNow(-12),endDate:daysFromNow(8),progress:65},
+        {id:"ph_5",name:"Lanzamiento",status:"pendiente",startDate:daysFromNow(8),endDate:daysFromNow(14),progress:0},
+      ],
+      milestones:[
+        {id:"m_1",name:"UAT board ejecutivo",dueDate:daysFromNow(4),progress:70,status:"en-curso"},
+        {id:"m_2",name:"Pen-test cleared",dueDate:daysFromNow(7),progress:55,status:"en-curso"},
+        {id:"m_3",name:"Go-live producción",dueDate:daysFromNow(13),progress:10,status:"pendiente"},
+      ],
+      team:[
+        {name:"Iván Cobos",role:"Tech Lead",initials:"IC"},
+        {name:"Marta Durán",role:"Backend",initials:"MD"},
+        {name:"Diego Ortega",role:"Frontend",initials:"DO"},
+      ],
+      deliverables:[
+        {id:"d_1",name:"Arquitectura · v3.fig",type:"FIG",status:"aprobado",date:daysFromNow(-44)},
+        {id:"d_2",name:"Build · staging-128",type:"BUILD",status:"en-revision",date:daysFromNow(-1)},
+      ],
+      events:[],
+    },
+    {
+      id:"p_helios_film", slug:"helios-film",
+      name:"Helios · Film de marca",
+      client:"Helios Group", clientId:"c_helios",
+      vertical:"cine", status:"en-curso", progress:41,
+      startDate:daysFromNow(-22), endDate:daysFromNow(46),
+      description:"Pieza de marca de 90'' generada con Higgsfield Cinema 3.0 + composición sonora original 7.1.",
+      budget:{total:95000,consumed:38900,currency:"USD"},
+      hours:{total:520,consumed:214},
+      phases:[
+        {id:"ph_1",name:"Discovery",status:"completado",startDate:daysFromNow(-22),endDate:daysFromNow(-14),progress:100},
+        {id:"ph_2",name:"Storyboard",status:"completado",startDate:daysFromNow(-14),endDate:daysFromNow(-4),progress:100},
+        {id:"ph_3",name:"Generación AI",status:"en-curso",startDate:daysFromNow(-4),endDate:daysFromNow(18),progress:45},
+        {id:"ph_4",name:"Composición sonora",status:"en-curso",startDate:daysFromNow(0),endDate:daysFromNow(28),progress:12},
+        {id:"ph_5",name:"Edición & color",status:"pendiente",startDate:daysFromNow(28),endDate:daysFromNow(42),progress:0},
+        {id:"ph_6",name:"Entrega",status:"pendiente",startDate:daysFromNow(42),endDate:daysFromNow(46),progress:0},
+      ],
+      milestones:[
+        {id:"m_1",name:"Animatic aprobado",dueDate:daysFromNow(3),progress:80,status:"en-curso"},
+        {id:"m_2",name:"Render 4K final",dueDate:daysFromNow(24),progress:22,status:"en-curso"},
+        {id:"m_3",name:"Mezcla 7.1",dueDate:daysFromNow(34),progress:5,status:"pendiente"},
+      ],
+      team:[
+        {name:"Víctor Mendoza",role:"Creative Director",initials:"VM"},
+        {name:"Sofía Reyes",role:"Art Director",initials:"SR"},
+        {name:"Andrés Lima",role:"Sound Designer",initials:"AL"},
+      ],
+      deliverables:[
+        {id:"d_1",name:"Storyboard · final.pdf",type:"PDF",status:"aprobado",date:daysFromNow(-5)},
+        {id:"d_2",name:"Lookdev · plate-03.png",type:"PNG",status:"en-revision",date:daysFromNow(-1)},
+      ],
+      events:[],
+    },
+    {
+      id:"p_helios_eco", slug:"helios-ecosistema",
+      name:"Helios · Ecosistema digital",
+      client:"Helios Group", clientId:"c_helios",
+      vertical:"ecosistema", status:"planificacion", progress:12,
+      startDate:daysFromNow(-6), endDate:daysFromNow(180),
+      description:"Roadmap multi-marca · sitio + intranet + flota de agentes IA conectados a HubSpot y Notion.",
+      budget:{total:320000,consumed:24300,currency:"USD"},
+      hours:{total:1200,consumed:96},
+      phases:[
+        {id:"ph_1",name:"Discovery",status:"en-curso",startDate:daysFromNow(-6),endDate:daysFromNow(20),progress:35},
+        {id:"ph_2",name:"Arquitectura sistémica",status:"pendiente",startDate:daysFromNow(20),endDate:daysFromNow(60),progress:0},
+        {id:"ph_3",name:"Sprints producción",status:"pendiente",startDate:daysFromNow(60),endDate:daysFromNow(160),progress:0},
+        {id:"ph_4",name:"Lanzamiento por fases",status:"pendiente",startDate:daysFromNow(160),endDate:daysFromNow(180),progress:0},
+      ],
+      milestones:[
+        {id:"m_1",name:"Workshop discovery",dueDate:daysFromNow(8),progress:60,status:"en-curso"},
+        {id:"m_2",name:"Mapa sistémico v1",dueDate:daysFromNow(26),progress:5,status:"pendiente"},
+      ],
+      team:[
+        {name:"Víctor Mendoza",role:"Strategist",initials:"VM"},
+        {name:"Lucía Padilla",role:"Producer",initials:"LP"},
+        {name:"Iván Cobos",role:"Solutions Architect",initials:"IC"},
+      ],
+      deliverables:[],
+      events:[],
+    },
+  ];
+}
+
+const PROJECTS = seedProjects();
+
+function seedEvents() {
+  function spread(projectId, items, hours=72) {
+    const proj = PROJECTS.find(p=>p.id===projectId); if (!proj) return;
+    const now = Date.now(); const span = hours*3600000;
+    items.forEach((it,i)=>{
+      proj.events.push({...it, id:uid("ev"), ts: now - span + (i*span)/Math.max(1,items.length-1)});
+    });
+  }
+  spread("p_aurora_brand",[
+    {type:"system",actor:"sistema",message:"Proyecto sincronizado con repositorio principal."},
+    {type:"design",actor:"Sofía Reyes",message:"Subió 6 nuevas variantes del key visual a Figma."},
+    {type:"review",actor:"Víctor Mendoza",message:"Aprobó dirección cromática · variante 04 sigue."},
+    {type:"commit",actor:"Iván Cobos",message:"Optimizó shader medusa · -32% GPU en M2."},
+    {type:"deploy",actor:"ci/cd",message:"Deploy preview · build #421 listo en staging."},
+    {type:"milestone",actor:"sistema",message:"Hito · Concept & Direction completado."},
+    {type:"comment",actor:"Ana Lara · Aurora",message:"Solicitó ajustes en la tipografía secundaria."},
+    {type:"design",actor:"Sofía Reyes",message:"Iteración tipográfica V2 lista para revisión."},
+  ]);
+  spread("p_aurora_app",[
+    {type:"deploy",actor:"ci/cd",message:"Build staging-128 desplegado."},
+    {type:"commit",actor:"Marta Durán",message:"Endpoint /reports/llm con caché de 60s."},
+    {type:"review",actor:"QA bot",message:"Suite e2e · 184/184 verde."},
+    {type:"system",actor:"sistema",message:"Pen-test programado para próxima semana."},
+  ]);
+  spread("p_helios_film",[
+    {type:"design",actor:"Sofía Reyes",message:"Lookdev plate-03 publicado para feedback."},
+    {type:"commit",actor:"Andrés Lima",message:"Layer atmosférica subgrave compuesta."},
+    {type:"review",actor:"Víctor Mendoza",message:"Animatic · pase 04 aprobado con notas."},
+  ]);
+  spread("p_helios_eco",[
+    {type:"system",actor:"sistema",message:"Kickoff ejecutado · acceso al portal habilitado."},
+    {type:"comment",actor:"Carlos Rangel · Helios",message:"Compartió documento de objetivos 2027."},
+  ]);
+}
+seedEvents();
+
+/* ── Simulator: cada 5s avanza un proyecto activo y dispara evento ── */
+const ACTORS = ["Sofía Reyes","Iván Cobos","Marta Durán","Diego Ortega","Andrés Lima","Lucía Padilla","Víctor Mendoza","ci/cd","QA bot"];
+const TEMPLATES = {
+  deploy: ["Deploy preview generado · listo para QA.","Build de producción finalizado en {ms}ms.","Pipeline #{n} verde · artefactos publicados."],
+  commit: ["Refactor en componente Hero · -{pct}% bundle.","Optimización shader · ahorro de {pct}% GPU.","Push a rama feature/{slug} · {n} archivos modificados."],
+  design: ["Subió iteración {n} en Figma.","Nueva paleta cromática lista para revisión.","Variante key visual actualizada · resolución 8K."],
+  comment: ["Dejó nota en milestone activo.","Resolvió hilo de feedback abierto."],
+  milestone: ["Hito alcanzado · {pct}% completado.","Avance acumulado en hito en curso · +{pct}%."],
+  review: ["Aprobó cambios · pase {n}.","Marcó observación menor · pendiente fix.","Cerró revisión · todo verde."],
+  system: ["Sincronización automática completada.","Backup encriptado generado · {n} GB."],
+};
+function fillTpl(s) {
+  return s.replace("{ms}", 80+Math.floor(Math.random()*1900))
+          .replace("{pct}", 2+Math.floor(Math.random()*12))
+          .replace("{n}", 1+Math.floor(Math.random()*24))
+          .replace("{slug}", ["alpha","beta","delta","lumen","nova"][Math.floor(Math.random()*5)]);
+}
+function pickType() {
+  const w = [["commit",4],["design",3],["deploy",2],["review",2],["milestone",1],["system",1],["comment",1]];
+  const T = w.reduce((a,[,n])=>a+n,0); let r = Math.random()*T;
+  for (const [t,n] of w) { r-=n; if (r<=0) return t; }
+  return "commit";
+}
+
+const subscribers = new Set();
+function notify(payload) { subscribers.forEach(fn => { try { fn(payload); } catch {} }); }
+
+function tick() {
+  const active = PROJECTS.filter(p => p.status !== "completado" && p.progress < 100);
+  if (!active.length) return;
+  const proj = active[Math.floor(Math.random()*active.length)];
+  const bump = Math.random() * 0.6;
+  proj.progress = Math.min(99, proj.progress + bump);
+  const ph = proj.phases.find(p=>p.status==="en-curso");
+  if (ph) {
+    ph.progress = Math.min(100, ph.progress + bump*1.5);
+    if (ph.progress >= 100) {
+      ph.status = "completado";
+      const next = proj.phases.find(x=>x.status==="pendiente");
+      if (next) next.status = "en-curso";
+    }
+  }
+  const activeMs = proj.milestones.filter(m=>m.status==="en-curso");
+  if (activeMs.length) {
+    const m = activeMs[Math.floor(Math.random()*activeMs.length)];
+    m.progress = Math.min(100, m.progress + bump*2);
+    if (m.progress >= 100) m.status = "completado";
+  }
+  const type = pickType();
+  const actor = type==="deploy" ? "ci/cd"
+    : (type==="review" && Math.random()>0.5) ? "QA bot"
+    : ACTORS[Math.floor(Math.random()*ACTORS.length)];
+  const tmpl = TEMPLATES[type][Math.floor(Math.random()*TEMPLATES[type].length)];
+  const event = { id: uid("ev"), ts: Date.now(), type, actor, message: fillTpl(tmpl) };
+  proj.events.push(event);
+  if (proj.events.length > 80) proj.events.splice(0, proj.events.length-80);
+  notify({ projectId: proj.id, event, project: proj });
+}
+setInterval(tick, 5500);
+
+/* ── Estado de sesión + router simple por hash ── */
+const SESSION_KEY = "vi_clientes_demo_session";
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; } }
+function setSession(c) { localStorage.setItem(SESSION_KEY, JSON.stringify({ id: c.id, name: c.name, email: c.email })); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+function projectsFor(clientId) {
+  if (clientId === "c_demo") return PROJECTS;
+  return PROJECTS.filter(p => p.clientId === clientId);
+}
+function projectById(id, clientId) {
+  const p = PROJECTS.find(p=>p.id===id); if (!p) return null;
+  if (clientId !== "c_demo" && p.clientId !== clientId) return null;
+  return p;
+}
+
+/* ── Rutas: #/login, #/portal, #/portal/:id ── */
+function navigate(hash) { location.hash = hash; }
+function currentRoute() {
+  const h = (location.hash || "#/").replace(/^#/,"");
+  if (h === "/" || h === "/login" || h === "") return { name: "login" };
+  if (h === "/portal") return { name: "portal" };
+  const m = h.match(/^\/portal\/(.+)$/);
+  if (m) return { name: "detail", id: m[1] };
+  return { name: "login" };
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   VISTAS
+   ═══════════════════════════════════════════════════════════════════ */
+const $app = document.getElementById("app");
+
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]); }
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+function renderLogin() {
+  $app.innerHTML = `
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-head">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="mono">Víctor·IA · Portal de clientes</span>
+          <h1>Tus proyectos<br>en <em>tiempo real</em>.</h1>
+        </div>
+        <form id="loginForm">
+          <label class="field">
+            <span class="mono-sm">Email corporativo</span>
+            <input id="email" type="email" autocomplete="email" required placeholder="cliente@empresa.com" />
+          </label>
+          <label class="field">
+            <span class="mono-sm">Contraseña</span>
+            <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          </label>
+          <div id="loginErr"></div>
+          <button class="btn-primary" type="submit">Entrar al portal →</button>
+          <div class="demo-list">
+            <h4 class="mono-sm">Acceso rápido · demo</h4>
+            <div id="demoList"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  const dl = $app.querySelector("#demoList");
+  CLIENTS.forEach(c => {
+    const row = el(`<button type="button" class="demo-row"><span class="who">${escapeHtml(c.name)}</span><span class="em">${escapeHtml(c.email)}</span></button>`);
+    row.addEventListener("click", () => {
+      $app.querySelector("#email").value = c.email;
+      $app.querySelector("#password").value = c.password;
+    });
+    dl.appendChild(row);
+  });
+  $app.querySelector("#loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = $app.querySelector("#email").value.trim().toLowerCase();
+    const pw = $app.querySelector("#password").value;
+    const found = CLIENTS.find(c => c.email.toLowerCase() === email && c.password === pw);
+    const errEl = $app.querySelector("#loginErr");
+    if (!found) {
+      errEl.innerHTML = `<div class="err">Credenciales inválidas. Usa una cuenta demo de la lista.</div>`;
+      return;
+    }
+    setSession(found);
+    navigate("/portal");
+  });
+}
+
+function navHTML(client) {
+  const initials = client.name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]?.toUpperCase()).join("");
+  return `
+    <header class="nav">
+      <div class="nav-inner">
+        <button class="brand" onclick="location.hash='#/portal'">
+          <span class="b-dot"></span>
+          <span class="mono">Víctor·IA <span style="color:var(--bone)">/ Portal</span></span>
+        </button>
+        <div class="nav-actions">
+          <span class="mono" style="display:none" data-show-md>${escapeHtml(client.name)}</span>
+          <button class="btn-ghost" id="logoutBtn">Salir</button>
+          <span class="avatar">${escapeHtml(initials || "CL")}</span>
+        </div>
+      </div>
+    </header>
+  `;
+}
+
+function renderPortal(client) {
+  const projects = projectsFor(client.id);
+  const activos = projects.filter(p=>p.status!=="completado").length;
+  const promedio = projects.length === 0 ? 0 : Math.round(projects.reduce((a,p)=>a+p.progress,0)/projects.length);
+  $app.innerHTML = `
+    ${navHTML(client)}
+    <main class="container">
+      <div class="dash-head">
+        <div>
+          <p class="mono">Bienvenido, ${escapeHtml(client.name)}</p>
+          <h1>Avance de tus proyectos</h1>
+          <p>Cada tarjeta se actualiza en tiempo real conforme el equipo de Víctor·IA empuja commits, deploys, diseños y revisiones.</p>
+        </div>
+        <div class="stats-bar">
+          <div><div class="stat-label">Proyectos</div><div class="stat-value">${projects.length}</div></div>
+          <div><div class="stat-label">Activos</div><div class="stat-value cyan">${activos}</div></div>
+          <div><div class="stat-label">Avance prom.</div><div class="stat-value cyan">${promedio}%</div></div>
+        </div>
+      </div>
+      <div class="grid-cards" id="cardsGrid"></div>
+      <div class="footer-bar">
+        <span>Víctor·IA · Studio of impossible systems</span>
+        <span>Demo standalone · simulador local · sin servidor</span>
+      </div>
+    </main>
+  `;
+  const grid = $app.querySelector("#cardsGrid");
+  if (projects.length === 0) {
+    grid.innerHTML = `<div class="empty">Aún no hay proyectos asignados a tu cuenta.</div>`;
+  } else {
+    projects.forEach((p,i) => {
+      const tone = statusTone(p.status);
+      const next = p.milestones.find(m=>m.status==="en-curso") || p.milestones.find(m=>m.status==="pendiente");
+      const card = el(`
+        <div class="card" data-pid="${p.id}" style="animation-delay:${i*60}ms">
+          <div class="card-head">
+            <div>
+              <p class="mono">${VERTICAL_LABEL[p.vertical]}</p>
+              <h3 class="card-title">${escapeHtml(p.name)}</h3>
+            </div>
+            <span class="pill"><span class="dot ${tone.dot}"></span><span style="color:${tone.color}">${STATUS_LABEL[p.status]}</span></span>
+          </div>
+          <p class="card-desc">${escapeHtml(p.description)}</p>
+          <div>
+            <div class="progress-row"><span>Avance global</span><span data-pct>${Math.round(p.progress)}%</span></div>
+            <div class="progress"><i style="width:${p.progress}%" data-bar></i></div>
+          </div>
+          <div class="card-grid">
+            <div>
+              <p class="mono-sm">Próximo hito</p>
+              <p style="margin:6px 0 0; color: var(--bone);">${next ? escapeHtml(next.name) : "Sin pendientes"}</p>
+            </div>
+            <div style="text-align:right">
+              <p class="mono-sm">Entrega</p>
+              <p style="margin:6px 0 0; color: var(--bone);">${fmtDate(p.endDate)}</p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="mono-sm">${p.team.length} en el equipo</span>
+            <span class="mono" style="color:var(--cyan);">Ver detalle →</span>
+          </div>
+        </div>
+      `);
+      card.addEventListener("click", () => navigate(`/portal/${p.id}`));
+      grid.appendChild(card);
+    });
+  }
+  $app.querySelector("#logoutBtn").addEventListener("click", () => { clearSession(); navigate("/login"); });
+
+  /* live updates en dashboard */
+  const fn = ({ projectId, project }) => {
+    const card = $app.querySelector(`.card[data-pid="${projectId}"]`);
+    if (!card) return;
+    card.querySelector("[data-bar]").style.width = project.progress + "%";
+    card.querySelector("[data-pct]").textContent = Math.round(project.progress) + "%";
+  };
+  subscribers.add(fn);
+  $app._cleanup = () => subscribers.delete(fn);
+}
+
+function renderDetail(client, projectId) {
+  const proj = projectById(projectId, client.id);
+  if (!proj) {
+    $app.innerHTML = navHTML(client) + `<main class="container"><div class="empty">Proyecto no encontrado.</div></main>`;
+    $app.querySelector("#logoutBtn").addEventListener("click", () => { clearSession(); navigate("/login"); });
+    return;
+  }
+  const tone = statusTone(proj.status);
+  const daysLeft = Math.max(0, Math.round((new Date(proj.endDate).getTime() - Date.now())/86_400_000));
+  const budgetPct = (proj.budget.consumed/proj.budget.total)*100;
+  const hoursPct = (proj.hours.consumed/proj.hours.total)*100;
+
+  $app.innerHTML = `
+    ${navHTML(client)}
+    <main class="container">
+      <a class="back-link mono" id="backLink">← Volver al portal</a>
+
+      <section class="hero">
+        <div class="hero-head">
+          <div style="max-width:60ch">
+            <p class="mono">${VERTICAL_LABEL[proj.vertical]} · ${escapeHtml(proj.client)}</p>
+            <h1>${escapeHtml(proj.name)}</h1>
+            <p style="color:var(--bone-dim); margin:0;">${escapeHtml(proj.description)}</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span class="pill" id="liveBadge"><span class="dot cyan" style="animation: pulseDot 1.6s infinite;"></span><span style="color:var(--cyan)">En vivo</span></span>
+            <span class="pill"><span class="dot ${tone.dot}"></span><span style="color:${tone.color}" id="statusLabel">${STATUS_LABEL[proj.status]}</span></span>
+          </div>
+        </div>
+        <div class="hero-progress">
+          <div>
+            <p class="mono">Avance global</p>
+            <p class="big-pct" id="bigPct">${Math.round(proj.progress)}%</p>
+          </div>
+          <div>
+            <div class="progress" style="margin-bottom:14px"><i id="heroBar" style="width:${proj.progress}%"></i></div>
+            <div class="stat-quad">
+              <div><div class="stat-label">Equipo</div><div class="stat-value">${proj.team.length}</div><div class="stat-sub">personas</div></div>
+              <div><div class="stat-label">Horas</div><div class="stat-value" id="heroHours">${proj.hours.consumed}</div><div class="stat-sub">/ ${proj.hours.total} h</div></div>
+              <div><div class="stat-label">Presupuesto</div><div class="stat-value" id="heroBudgetPct">${Math.round(budgetPct)}%</div><div class="stat-sub">consumido</div></div>
+              <div><div class="stat-label">Faltan</div><div class="stat-value cyan">${daysLeft}</div><div class="stat-sub">días</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout-detail">
+        <div style="display:flex; flex-direction:column; gap:22px">
+          <!-- Fases -->
+          <section class="panel">
+            <header class="panel-h"><div><h2 class="panel-title">Fases</h2><p class="panel-sub">${proj.phases.length} etapas</p></div></header>
+            <div class="timeline" id="timeline"></div>
+          </section>
+          <!-- Milestones -->
+          <section class="panel">
+            <header class="panel-h"><div><h2 class="panel-title">Hitos activos</h2><p class="panel-sub">${proj.milestones.length} en seguimiento</p></div></header>
+            <div id="milestones"></div>
+          </section>
+          <!-- Deliverables -->
+          <section class="panel">
+            <header class="panel-h"><div><h2 class="panel-title">Entregables</h2><p class="panel-sub">${proj.deliverables.length} archivos</p></div></header>
+            <div id="deliverables"></div>
+          </section>
+          <!-- Recursos -->
+          <section class="panel">
+            <header class="panel-h"><div><h2 class="panel-title">Recursos</h2><p class="panel-sub">Tiempo y presupuesto</p></div></header>
+            <div style="margin-bottom:18px">
+              <div class="progress-row"><span>Presupuesto</span><span id="budgetTxt" style="color:var(--bone)">${fmtCurrency(proj.budget.consumed,proj.budget.currency)} / ${fmtCurrency(proj.budget.total,proj.budget.currency)}</span></div>
+              <div class="progress ${budgetPct>90?'magenta':''}"><i id="budgetBar" style="width:${budgetPct}%"></i></div>
+            </div>
+            <div>
+              <div class="progress-row"><span>Horas</span><span id="hoursTxt" style="color:var(--bone)">${proj.hours.consumed} / ${proj.hours.total} h</span></div>
+              <div class="progress ${hoursPct>90?'magenta':''}"><i id="hoursBar" style="width:${hoursPct}%"></i></div>
+            </div>
+          </section>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:22px">
+          <!-- Equipo -->
+          <section class="panel">
+            <header class="panel-h"><div><h2 class="panel-title">Equipo</h2><p class="panel-sub">${proj.team.length} personas</p></div></header>
+            <div class="team" id="team"></div>
+          </section>
+          <!-- Activity feed -->
+          <section class="panel">
+            <header class="panel-h">
+              <div><h2 class="panel-title">Actividad en vivo</h2><p class="panel-sub">Stream simulado</p></div>
+              <span class="mono-sm" id="evCount"></span>
+            </header>
+            <form class="feed-form" id="feedForm">
+              <input id="feedInput" type="text" maxlength="500" placeholder="Escribe como ${escapeHtml(client.name)}…" />
+              <button class="feed-send" type="submit">Enviar</button>
+            </form>
+            <ul class="feed" id="feed"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>Víctor·IA · Studio of impossible systems</span>
+        <span>v1.0 · simulador local · sin servidor</span>
+      </div>
+    </main>
+  `;
+
+  $app.querySelector("#logoutBtn").addEventListener("click", () => { clearSession(); navigate("/login"); });
+  $app.querySelector("#backLink").addEventListener("click", () => navigate("/portal"));
+
+  /* render fases */
+  const tl = $app.querySelector("#timeline");
+  proj.phases.forEach(ph => {
+    tl.appendChild(el(`
+      <div class="ph ${ph.status}" data-phid="${ph.id}">
+        <span class="ph-dot"></span>
+        <div class="ph-row">
+          <span class="name">${escapeHtml(ph.name)}</span>
+          <span class="mono-sm">${fmtDate(ph.startDate)} → ${fmtDate(ph.endDate)}</span>
+        </div>
+        <div style="margin-top:10px">
+          <div class="progress-row"><span data-ph-status>${ph.status}</span><span data-ph-pct>${Math.round(ph.progress)}%</span></div>
+          <div class="progress ${ph.status==='completado'?'bone':''}"><i style="width:${ph.progress}%" data-ph-bar></i></div>
+        </div>
+      </div>
+    `));
+  });
+
+  /* render milestones */
+  const ms = $app.querySelector("#milestones");
+  proj.milestones.forEach(m => {
+    const cls = m.status==="completado"?"cyan":m.status==="en-curso"?"cyan-pale":m.status==="bloqueado"?"magenta":"bone-dim";
+    ms.appendChild(el(`
+      <div class="ms" data-msid="${m.id}">
+        <div class="ms-row">
+          <span class="ms-name"><span class="dot ${cls}"></span>${escapeHtml(m.name)}</span>
+          <span class="mono-sm">${fmtDate(m.dueDate)}</span>
+        </div>
+        <div style="margin-top:10px">
+          <div class="progress-row"><span data-ms-status>${m.status}</span><span data-ms-pct>${Math.round(m.progress)}%</span></div>
+          <div class="progress ${m.status==='bloqueado'?'magenta':''}"><i style="width:${m.progress}%" data-ms-bar></i></div>
+        </div>
+      </div>
+    `));
+  });
+
+  /* render deliverables */
+  const dv = $app.querySelector("#deliverables");
+  if (proj.deliverables.length === 0) {
+    dv.innerHTML = `<div class="empty">Aún sin entregables publicados.</div>`;
+  } else {
+    proj.deliverables.forEach(d => {
+      dv.appendChild(el(`
+        <div class="deliv">
+          <div style="min-width:0; flex:1">
+            <p class="name" style="margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.name)}</p>
+            <p class="mono-sm" style="margin:4px 0 0;">${escapeHtml(d.type)} · ${fmtDate(d.date)}</p>
+          </div>
+          <span class="badge ${d.status}">${d.status}</span>
+        </div>
+      `));
+    });
+  }
+
+  /* render team */
+  const team = $app.querySelector("#team");
+  proj.team.forEach(m => {
+    team.appendChild(el(`
+      <div class="member">
+        <span class="avatar" style="width:36px;height:36px;font-size:11px">${escapeHtml(m.initials)}</span>
+        <div style="min-width:0">
+          <p class="name" style="margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(m.name)}</p>
+          <p class="role" style="margin:2px 0 0;">${escapeHtml(m.role)}</p>
+        </div>
+      </div>
+    `));
+  });
+
+  /* feed inicial */
+  const $feed = $app.querySelector("#feed");
+  const $count = $app.querySelector("#evCount");
+  function renderFeed() {
+    const sorted = [...proj.events].sort((a,b)=>b.ts-a.ts).slice(0,80);
+    $count.textContent = `${sorted.length} eventos`;
+    $feed.innerHTML = "";
+    if (sorted.length === 0) {
+      $feed.appendChild(el(`<li class="empty">Esperando primera señal…</li>`));
+      return;
+    }
+    sorted.forEach(ev => $feed.appendChild(buildEv(ev)));
+  }
+  function buildEv(ev, pulse=false) {
+    const labelMap = { deploy:"Deploy", commit:"Commit", design:"Diseño", review:"Revisión", milestone:"Hito", comment:"Mensaje", system:"Sistema" };
+    const li = el(`
+      <li class="ev ${ev.type} ${pulse?"pulse":""}" data-evid="${ev.id}">
+        <span class="bar"></span>
+        <div style="min-width:0; flex:1">
+          <div class="ev-head"><span class="actor">${escapeHtml(ev.actor)}</span><span class="ev-time">${fmtRel(ev.ts)}</span></div>
+          <p class="msg">${escapeHtml(ev.message)}</p>
+          <p class="meta">${labelMap[ev.type] || ev.type}</p>
+        </div>
+      </li>
+    `);
+    return li;
+  }
+  renderFeed();
+
+  $app.querySelector("#feedForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = $app.querySelector("#feedInput");
+    const msg = inp.value.trim(); if (!msg) return;
+    const ev = { id: uid("ev"), ts: Date.now(), type: "comment", actor: client.name, message: msg.slice(0,500) };
+    proj.events.push(ev);
+    notify({ projectId: proj.id, event: ev, project: proj });
+    inp.value = "";
+  });
+
+  /* live updates · escucha y aplica */
+  const fn = ({ projectId, event, project }) => {
+    if (projectId !== proj.id) return;
+    /* hero */
+    $app.querySelector("#heroBar").style.width = project.progress + "%";
+    $app.querySelector("#bigPct").textContent = Math.round(project.progress) + "%";
+    $app.querySelector("#statusLabel").textContent = STATUS_LABEL[project.status];
+    $app.querySelector("#heroHours").textContent = project.hours.consumed;
+    const bp = (project.budget.consumed/project.budget.total)*100;
+    $app.querySelector("#heroBudgetPct").textContent = Math.round(bp) + "%";
+    /* fases */
+    project.phases.forEach(ph => {
+      const node = $app.querySelector(`[data-phid="${ph.id}"]`);
+      if (!node) return;
+      node.classList.remove("completado","en-curso","pendiente");
+      node.classList.add(ph.status);
+      node.querySelector("[data-ph-bar]").style.width = ph.progress + "%";
+      node.querySelector("[data-ph-pct]").textContent = Math.round(ph.progress) + "%";
+      node.querySelector("[data-ph-status]").textContent = ph.status;
+    });
+    /* milestones */
+    project.milestones.forEach(m => {
+      const node = $app.querySelector(`[data-msid="${m.id}"]`);
+      if (!node) return;
+      node.querySelector("[data-ms-bar]").style.width = m.progress + "%";
+      node.querySelector("[data-ms-pct]").textContent = Math.round(m.progress) + "%";
+      node.querySelector("[data-ms-status]").textContent = m.status;
+    });
+    /* recursos */
+    const bpct = (project.budget.consumed/project.budget.total)*100;
+    const hpct = (project.hours.consumed/project.hours.total)*100;
+    $app.querySelector("#budgetBar").style.width = bpct + "%";
+    $app.querySelector("#hoursBar").style.width = hpct + "%";
+    $app.querySelector("#hoursTxt").textContent = `${project.hours.consumed} / ${project.hours.total} h`;
+    /* feed: prepend nuevo */
+    const node = buildEv(event, true);
+    $feed.prepend(node);
+    setTimeout(()=>node.classList.remove("pulse"), 2200);
+    while ($feed.children.length > 80) $feed.lastChild.remove();
+    $count.textContent = `${proj.events.length} eventos`;
+  };
+  subscribers.add(fn);
+  $app._cleanup = () => subscribers.delete(fn);
+}
+
+/* ── Router ── */
+function render() {
+  if ($app._cleanup) { $app._cleanup(); $app._cleanup = null; }
+  const route = currentRoute();
+  const session = getSession();
+  if (route.name === "login") return renderLogin();
+  if (!session) { navigate("/login"); return; }
+  if (route.name === "portal") return renderPortal(session);
+  if (route.name === "detail") return renderDetail(session, route.id);
+  renderLogin();
+}
+window.addEventListener("hashchange", render);
+window.addEventListener("DOMContentLoaded", render);
+render();
+</script>
+</body>
+</html>
