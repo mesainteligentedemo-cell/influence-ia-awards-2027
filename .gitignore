@@ -14,3 +14,4 @@ certificates
 
 # Source videos (large binary files, not used in prod build)
 public/video/
+.vercel

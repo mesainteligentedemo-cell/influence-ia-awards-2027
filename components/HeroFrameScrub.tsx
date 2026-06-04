@@ -27,8 +27,8 @@ export default function HeroFrameScrub() {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Always use vertical frames (medusa) on every viewport · single unified design.
-    isVerticalRef.current = true;
+    // Use vertical frames on mobile, horizontal on desktop for better quality.
+    isVerticalRef.current = window.innerWidth < 768;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -157,7 +157,7 @@ export default function HeroFrameScrub() {
       <SpotlightLayer />
       {/* Loading indicator (top-right discrete) */}
       {loadedPct < 100 && (
-        <div className="fixed top-6 right-6 z-50 font-mono text-[0.5rem] tracking-[0.32em] uppercase text-bone-dim/60 font-medium tabular-nums">
+        <div className="fixed z-50 font-mono text-[0.5rem] tracking-[0.32em] uppercase text-bone-dim/60 font-medium tabular-nums" style={{ top: "calc(env(safe-area-inset-top, 24px) + 8px)", right: "calc(env(safe-area-inset-right, 0px) + 24px)" }}>
           {String(loadedPct).padStart(3, "0")} / 100
         </div>
       )}

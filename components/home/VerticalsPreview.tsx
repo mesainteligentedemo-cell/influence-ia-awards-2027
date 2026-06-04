@@ -2,52 +2,48 @@
 
 import Link from "next/link";
 
-/**
- * VerticalsPreview · 5-tile preview module rendered AT THE END of the home
- * scroll. Lives BELOW the medusa scroll experience (after SUMÉRGETE / tutorial).
- * Each tile is the gateway to a vertical's micro-site with its own UX.
- *
- * Brand-coded:
- *   - Corner brackets on each tile (technical signature)
- *   - Numbered badge italic Fraunces cyan
- *   - Hover: cyan halo + lift -4px + accent line under label slides
- *   - Mobile: vertical 1-col stack · Desktop: 5-col responsive (auto-fit)
- *
- * Note: this component sits inside the existing 350vh hero section as an
- * additional anchor below the medusa scroll runway. It does NOT compete with
- * the cinematic experience · it appears AFTER the user has chosen a mode in
- * the tutorial (or skipped it).
- */
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_2xDKzgUHSbZ2WsUfnTEP222ovTJ";
+
 const VERTICALS = [
   {
     href: "/arquitectura",
     num: "01",
-    label: "Intelligence Architecture",
+    label: "Intelligence\nArchitecture",
     summary: "Sistemas antes que estructuras.",
+    img: `${CDN}/hf_20260505_070945_541f61c7-e2ae-4e57-bc6c-6be164922e32_min.webp`,
+    imgPos: "center center",
   },
   {
     href: "/cine",
     num: "02",
-    label: "Cine & Commercials IA",
+    label: "Cine &\nCommercials IA",
     summary: "Personajes que existen. Mundos que lo aparentan.",
+    img: `${CDN}/hf_20260505_070559_4f6940f7-8f90-482e-be0e-f02cec3a222c_min.webp`,
+    imgPos: "center 30%",
   },
   {
     href: "/ecosistema",
     num: "03",
-    label: "Ecosistema Víctor",
+    label: "Ecosistema\nVíctor",
     summary: "Capacitación que se mide. Analítica que se entiende.",
+    img: `${CDN}/hf_20260505_070713_294bd184-03a1-4153-a88f-8f29e7ae1a01_min.webp`,
+    imgPos: "center center",
   },
   {
     href: "/executive",
     num: "04",
-    label: "Executive Tech Setup",
+    label: "Executive\nTech Setup",
     summary: "Para quien ya no tiene tiempo.",
+    img: `${CDN}/hf_20260505_070602_5ed1f654-bce5-46a7-81d0-1f5242b43192_min.webp`,
+    imgPos: "center top",
   },
   {
     href: "/ingenieria",
     num: "05",
-    label: "Ingeniería & Automation",
+    label: "Ingeniería &\nAutomation",
     summary: "Infraestructura para flujos de IA.",
+    img: `${CDN}/hf_20260505_070708_28ba3fa9-b702-4f2d-9c92-11af31076487_min.webp`,
+    imgPos: "center center",
   },
 ];
 
@@ -55,79 +51,56 @@ export default function VerticalsPreview() {
   return (
     <section
       id="verticales"
-      className="relative w-full"
+      className="relative w-full bg-void"
       style={{
-        paddingTop: "clamp(4rem, 12vh, 8rem)",
-        paddingBottom: "clamp(4rem, 12vh, 8rem)",
-        paddingLeft: "clamp(1.2rem, 5vw, 4rem)",
-        paddingRight: "clamp(1.2rem, 5vw, 4rem)",
+        paddingTop: "clamp(5rem, 12vh, 9rem)",
+        paddingBottom: "clamp(5rem, 12vh, 9rem)",
+        paddingLeft: "clamp(1.2rem, 5vw, 5rem)",
+        paddingRight: "clamp(1.2rem, 5vw, 5rem)",
       }}
     >
-      <div className="max-w-[1400px] mx-auto flex flex-col gap-8 lg:gap-12">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-10 lg:gap-14">
         {/* Header */}
-        <header className="text-center flex flex-col items-center gap-3">
-          <div className="flex items-center gap-3">
-            <span
-              className="w-1 h-1 rounded-full bg-cyan"
-              aria-hidden
-              style={{ boxShadow: "0 0 8px rgba(0,240,255,0.7)" }}
-            />
-            <p
-              className="font-mono uppercase tabular-nums text-cyan font-medium"
-              style={{
-                fontSize: "clamp(0.5rem, 1.05vw, 0.58rem)",
-                letterSpacing: "0.42em",
-              }}
-            >
-              05 verticales · elige por dónde
-            </p>
-            <span
-              className="w-1 h-1 rounded-full bg-cyan"
-              aria-hidden
-              style={{ boxShadow: "0 0 8px rgba(0,240,255,0.7)" }}
-            />
-          </div>
+        <header className="flex flex-col gap-4">
+          <p
+            className="font-mono uppercase text-white/30"
+            style={{ fontSize: "0.6rem", letterSpacing: "0.42em" }}
+          >
+            Cinco disciplinas · un studio
+          </p>
           <h2
-            className="font-serif font-normal"
+            className="font-serif italic text-white"
             style={{
-              fontSize: "clamp(32px, 6.8vw, 60px)",
-              lineHeight: "1.02",
-              letterSpacing: "-0.025em",
-              color: "#E8F2F0",
-              maxWidth: "20ch",
-              textShadow:
-                "0 1px 0 rgba(0,0,0,0.5), 0 0 36px rgba(0,240,255,0.12)",
+              fontSize: "clamp(36px, 5.5vw, 72px)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.03em",
+              fontVariationSettings: '"opsz" 96, "SOFT" 0',
+              maxWidth: "18ch",
             }}
           >
             Un studio.{" "}
-            <em
-              className="italic"
-              style={{
-                color: "#00F0FF",
-                textShadow: "0 0 28px rgba(0,240,255,0.4)",
-              }}
-            >
+            <em style={{ color: "rgba(255,255,255,0.45)" }}>
               Cinco maneras
             </em>{" "}
             de construir.
           </h2>
+          {/* Hairline */}
           <div
             aria-hidden
-            className="mt-2"
             style={{
-              width: "min(120px, 25vw)",
+              width: "clamp(48px, 8vw, 80px)",
               height: "1px",
-              background:
-                "linear-gradient(90deg, transparent 0%, rgba(0,240,255,0.6) 50%, transparent 100%)",
+              background: "rgba(255,255,255,0.25)",
+              marginTop: "0.5rem",
             }}
           />
         </header>
 
-        {/* Tile grid · 1-col mobile · auto-fit desktop · stretches up to 5 col */}
+        {/* Grid */}
         <div
-          className="grid gap-3 md:gap-5"
+          className="grid gap-[1px]"
           style={{
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
           }}
         >
           {VERTICALS.map((v) => (
@@ -144,95 +117,99 @@ interface TileProps {
   num: string;
   label: string;
   summary: string;
+  img: string;
+  imgPos: string;
 }
 
-function VerticalTile({ href, num, label, summary }: TileProps) {
+function VerticalTile({ href, num, label, summary, img, imgPos }: TileProps) {
   return (
     <Link
       href={href}
-      className="group relative flex flex-col justify-between rounded-2xl overflow-visible transition-all duration-500 hover:-translate-y-1 active:scale-[0.98]"
+      className="group relative flex flex-col justify-end overflow-hidden"
       style={{
-        padding: "clamp(1.6rem, 3vw, 2.2rem) clamp(1.2rem, 2.4vw, 1.8rem)",
-        minHeight: "clamp(220px, 28vh, 280px)",
-        background:
-          "linear-gradient(180deg, rgba(22,22,30,0.78) 0%, rgba(8,8,12,0.94) 100%)",
-        border: "0.5px solid rgba(0,240,255,0.18)",
-        boxShadow:
-          "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 36px rgba(0,0,0,0.5), 0 0 28px rgba(0,240,255,0.08)",
-        backdropFilter: "blur(14px) saturate(1.15)",
-        WebkitBackdropFilter: "blur(14px) saturate(1.15)",
+        minHeight: "clamp(320px, 42vh, 520px)",
+        borderRadius: 0,
+        outline: "1px solid rgba(255,255,255,0.06)",
       }}
-      data-cursor-text={label}
+      data-cursor-text={label.replace("\n", " ")}
     >
-      {/* Corner brackets · technical signature */}
-      <CornerBrackets />
-
-      {/* Hover halo */}
-      <span
+      {/* Full-bleed image */}
+      <div
         aria-hidden
-        className="absolute inset-0 pointer-events-none rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        className="absolute inset-0 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         style={{
-          boxShadow:
-            "inset 0 0 0 1px rgba(0,240,255,0.5), 0 24px 72px rgba(0,240,255,0.2)",
+          backgroundImage: `url(${img})`,
+          backgroundSize: "cover",
+          backgroundPosition: imgPos,
+          filter: "grayscale(1) contrast(1.05)",
         }}
       />
 
-      {/* Top: numbered badge */}
-      <span
-        className="font-serif italic text-cyan font-normal pointer-events-none"
-        style={{
-          fontSize: "clamp(0.95rem, 1.7vw, 1.15rem)",
-          lineHeight: "1",
-          letterSpacing: "-0.02em",
-          textShadow: "0 0 12px rgba(0,240,255,0.5)",
-        }}
+      {/* Gradient overlay — bottom up */}
+      <div
         aria-hidden
-      >
-        {num}
-      </span>
+        className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-90"
+        style={{
+          background:
+            "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.1) 100%)",
+        }}
+      />
 
-      {/* Middle: label + summary */}
-      <div className="flex flex-col gap-2 mt-auto">
+      {/* 1px white border on hover */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.4)" }}
+      />
+
+      {/* Content */}
+      <div
+        className="relative flex flex-col gap-3"
+        style={{ padding: "clamp(1.4rem, 2.5vw, 2rem)" }}
+      >
+        <span
+          className="font-mono text-white/35 tabular-nums"
+          style={{ fontSize: "0.62rem", letterSpacing: "0.25em" }}
+        >
+          {num}
+        </span>
         <h3
-          className="relative font-serif italic font-normal text-bone group-hover:text-cyan transition-colors duration-500"
+          className="font-serif italic text-white font-normal"
           style={{
-            fontSize: "clamp(20px, 2.8vw, 26px)",
-            lineHeight: "1.05",
+            fontSize: "clamp(20px, 2.2vw, 28px)",
+            lineHeight: 1.05,
             letterSpacing: "-0.025em",
-            fontVariationSettings: '"opsz" 96, "SOFT" 0',
+            fontVariationSettings: '"opsz" 72, "SOFT" 0',
+            whiteSpace: "pre-line",
           }}
         >
           {label}
         </h3>
         <p
-          className="relative font-mono uppercase text-bone-dim/85 font-medium"
+          className="font-mono text-white/45 uppercase"
           style={{
-            fontSize: "clamp(0.5rem, 0.95vw, 0.55rem)",
-            letterSpacing: "0.28em",
-            lineHeight: "1.65",
+            fontSize: "0.6rem",
+            letterSpacing: "0.2em",
+            lineHeight: 1.6,
           }}
         >
           {summary}
         </p>
-
-        {/* Arrow · slides on hover */}
+        {/* Arrow */}
         <span
-          className="relative inline-flex items-center gap-2 mt-3 font-mono uppercase tabular-nums font-medium text-cyan/80 group-hover:text-cyan transition-colors"
-          style={{
-            fontSize: "0.5rem",
-            letterSpacing: "0.36em",
-          }}
+          className="flex items-center gap-2 font-mono uppercase text-white/50 group-hover:text-white transition-colors duration-500 mt-1"
+          style={{ fontSize: "0.58rem", letterSpacing: "0.3em" }}
         >
           Entrar
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth={1.4}
+            strokeWidth={1.5}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="transition-transform duration-500 group-hover:translate-x-1"
-            style={{ width: "10px", height: "10px" }}
+            className="transition-transform duration-500 group-hover:translate-x-1.5"
+            style={{ width: "9px", height: "9px" }}
             aria-hidden
           >
             <path d="M5 12h14M13 5l7 7-7 7" />
@@ -240,69 +217,5 @@ function VerticalTile({ href, num, label, summary }: TileProps) {
         </span>
       </div>
     </Link>
-  );
-}
-
-function CornerBrackets() {
-  const arm = "12px";
-  const stroke = "1px";
-  const color = "rgba(0,240,255,0.6)";
-  const inset = "10px";
-  const filter = "drop-shadow(0 0 4px rgba(0,240,255,0.4))";
-  return (
-    <>
-      <span
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          top: inset,
-          left: inset,
-          width: arm,
-          height: arm,
-          borderTop: `${stroke} solid ${color}`,
-          borderLeft: `${stroke} solid ${color}`,
-          filter,
-        }}
-      />
-      <span
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          top: inset,
-          right: inset,
-          width: arm,
-          height: arm,
-          borderTop: `${stroke} solid ${color}`,
-          borderRight: `${stroke} solid ${color}`,
-          filter,
-        }}
-      />
-      <span
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          bottom: inset,
-          left: inset,
-          width: arm,
-          height: arm,
-          borderBottom: `${stroke} solid ${color}`,
-          borderLeft: `${stroke} solid ${color}`,
-          filter,
-        }}
-      />
-      <span
-        aria-hidden
-        className="absolute pointer-events-none"
-        style={{
-          bottom: inset,
-          right: inset,
-          width: arm,
-          height: arm,
-          borderBottom: `${stroke} solid ${color}`,
-          borderRight: `${stroke} solid ${color}`,
-          filter,
-        }}
-      />
-    </>
   );
 }

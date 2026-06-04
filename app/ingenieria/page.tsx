@@ -260,6 +260,146 @@ export default function IngenieriaPage() {
           </div>
         </section>
 
+        {/* CASOS · 03 automatizaciones */}
+        <section
+          data-mirada-module
+          data-mirada-title="Casos · 03 automatizaciones"
+          className="relative w-full"
+          style={{
+            paddingTop: "clamp(2rem, 6vh, 4rem)",
+            paddingBottom: "clamp(4rem, 10vh, 8rem)",
+            paddingLeft: "clamp(1.5rem, 5vw, 5rem)",
+            paddingRight: "clamp(1.5rem, 5vw, 5rem)",
+          }}
+        >
+          <div className="max-w-[1100px] mx-auto flex flex-col gap-8">
+            <header className="flex flex-col gap-3">
+              <p
+                className="font-mono uppercase text-cyan font-medium tabular-nums"
+                style={{ fontSize: "0.55rem", letterSpacing: "0.42em" }}
+              >
+                · Casos · 03 automatizaciones
+              </p>
+              <h2
+                className="font-serif italic font-normal text-bone"
+                style={{
+                  fontSize: "clamp(28px, 5vw, 48px)",
+                  lineHeight: "1.05",
+                  letterSpacing: "-0.025em",
+                }}
+              >
+                Flujos que ya corren solos.
+              </h2>
+            </header>
+
+            <ol className="flex flex-col gap-3">
+              {[
+                {
+                  num: "01",
+                  cliente: "Grupo inmobiliario · 14 sucursales",
+                  titulo: "Pipeline leads → WhatsApp en 90 segundos",
+                  desc: "n8n recibe el lead del formulario web, llama a Claude para generar mensaje personalizado según el tipo de propiedad, dispara WhatsApp Business API. Tasa de respuesta +340% vs equipo manual.",
+                  stack: ["n8n", "Claude API", "WhatsApp Business", "HubSpot CRM"],
+                  metric: "+340% respuesta",
+                },
+                {
+                  num: "02",
+                  cliente: "eCommerce fashion · 80k SKUs",
+                  titulo: "Chatbot multicanal con memoria de historial",
+                  desc: "Agente Claude conectado a Supabase con historial de compras. Responde dudas de talla, disponibilidad y estado de pedido. Resuelve el 78% de tickets sin intervención humana.",
+                  stack: ["Claude API", "Supabase", "Instagram DM", "Shopify"],
+                  metric: "78% tickets resueltos",
+                },
+                {
+                  num: "03",
+                  cliente: "Cadena de restaurantes · 22 ubicaciones",
+                  titulo: "Dashboard de analítica operativa en tiempo real",
+                  desc: "Pipeline de eventos desde TPV → Supabase → dashboard de métricas por hora. Detección automática de anomalías de inventario y alertas a gerencia vía Slack antes de que se agote.",
+                  stack: ["Supabase Realtime", "Vercel", "Slack API", "n8n"],
+                  metric: "0 faltantes en 60 días",
+                },
+              ].map((c) => (
+                <li
+                  key={c.num}
+                  className="group rounded-2xl"
+                  style={{
+                    padding: "clamp(1.4rem, 3vh, 2rem) clamp(1.4rem, 3vw, 2rem)",
+                    background: "linear-gradient(180deg, rgba(22,22,30,0.72), rgba(8,8,12,0.92))",
+                    border: "0.5px solid rgba(0,240,255,0.18)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 36px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  <div className="flex flex-col lg:flex-row gap-5 lg:gap-10">
+                    {/* Left */}
+                    <div className="flex flex-col gap-2" style={{ minWidth: "clamp(120px,18vw,220px)" }}>
+                      <p
+                        className="font-serif italic text-cyan font-normal"
+                        style={{ fontSize: "1rem", letterSpacing: "-0.02em", textShadow: "0 0 12px rgba(0,240,255,0.5)" }}
+                      >
+                        {c.num}
+                      </p>
+                      <p
+                        className="font-mono uppercase text-bone-dim/60"
+                        style={{ fontSize: "0.46rem", letterSpacing: "0.28em", lineHeight: "1.6" }}
+                      >
+                        {c.cliente}
+                      </p>
+                      <p
+                        className="font-mono uppercase tabular-nums"
+                        style={{
+                          fontSize: "0.5rem",
+                          letterSpacing: "0.24em",
+                          color: "rgba(0,240,255,0.7)",
+                          marginTop: "0.5rem",
+                          border: "0.5px solid rgba(0,240,255,0.3)",
+                          padding: "0.25rem 0.6rem",
+                          display: "inline-block",
+                          textShadow: "0 0 8px rgba(0,240,255,0.3)",
+                        }}
+                      >
+                        {c.metric}
+                      </p>
+                    </div>
+
+                    {/* Right */}
+                    <div className="flex flex-col gap-3 flex-1">
+                      <h3
+                        className="font-serif italic font-normal text-bone"
+                        style={{ fontSize: "clamp(18px, 2vw, 24px)", letterSpacing: "-0.025em", lineHeight: "1.05" }}
+                      >
+                        {c.titulo}
+                      </h3>
+                      <p
+                        className="font-sans font-light text-bone-dim/85"
+                        style={{ fontSize: "clamp(13px, 1.2vw, 15px)", lineHeight: "1.65", fontWeight: 350 }}
+                      >
+                        {c.desc}
+                      </p>
+                      <ul className="flex flex-wrap gap-1.5">
+                        {c.stack.map((s) => (
+                          <li
+                            key={s}
+                            className="font-mono uppercase"
+                            style={{
+                              fontSize: "0.44rem",
+                              letterSpacing: "0.28em",
+                              padding: "0.2rem 0.55rem",
+                              border: "0.5px solid rgba(0,240,255,0.22)",
+                              color: "rgba(0,240,255,0.55)",
+                            }}
+                          >
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* BRIEF FORM */}
         <section
           data-mirada-module

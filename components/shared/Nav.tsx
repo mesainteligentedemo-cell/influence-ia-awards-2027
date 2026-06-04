@@ -83,7 +83,8 @@ export default function Nav() {
         onClick={() => setOpen((v) => !v)}
         className="group relative flex items-center gap-2 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.97]"
         style={{
-          padding: "0.7rem 1.1rem",
+          padding: "0.85rem 1.1rem",
+          minHeight: "44px",
           background: "rgba(8,8,12,0.6)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
@@ -161,7 +162,7 @@ export default function Nav() {
                 <Link
                   href={r.href}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center gap-3 px-5 py-3 transition-colors duration-300"
+                  className="group flex items-center gap-3 px-5 py-3.5 min-h-[44px] transition-colors duration-300"
                   style={{
                     color: active ? "#00F0FF" : "#E8F2F0",
                   }}

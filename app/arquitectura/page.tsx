@@ -193,38 +193,147 @@ export default function ArquitecturaPage() {
           </div>
         </section>
 
-        {/* CASOS placeholder · awaits ref0 file delivery */}
+        {/* CASOS · 03 proyectos */}
         <section
           data-mirada-module
-          data-mirada-title="Casos · ref0"
+          data-mirada-title="Casos · 03 proyectos"
           className="relative w-full"
           style={{
-            paddingTop: "clamp(3rem, 8vh, 6rem)",
-            paddingBottom: "clamp(3rem, 8vh, 6rem)",
+            paddingTop: "clamp(4rem, 10vh, 8rem)",
+            paddingBottom: "clamp(4rem, 10vh, 8rem)",
             paddingLeft: "clamp(1.5rem, 5vw, 5rem)",
             paddingRight: "clamp(1.5rem, 5vw, 5rem)",
           }}
         >
-          <div className="max-w-[1200px] mx-auto text-center">
-            <p
-              className="font-mono uppercase text-cyan/60 font-medium tabular-nums"
-              style={{
-                fontSize: "0.5rem",
-                letterSpacing: "0.42em",
-                marginBottom: "1.4rem",
-              }}
-            >
-              · Casos · ref0 pendiente ·
-            </p>
-            <p
-              className="font-sans font-light text-bone-dim/70 italic max-w-[52ch] mx-auto"
-              style={{ fontSize: "clamp(13px, 1.4vw, 15px)", lineHeight: "1.55" }}
-            >
-              Los casos se montan a partir del plano ref0 original. Drop el
-              archivo en{" "}
-              <code className="text-cyan/70">/public/ref0/</code> y se renderiza
-              aquí · sin inventar muebles, plantas ni estructuras.
-            </p>
+          <div className="max-w-[1200px] mx-auto flex flex-col gap-10">
+            <header className="flex flex-col gap-3">
+              <p
+                className="font-mono uppercase text-cyan font-medium tabular-nums"
+                style={{ fontSize: "0.55rem", letterSpacing: "0.42em" }}
+              >
+                · Casos · 03 proyectos
+              </p>
+              <h2
+                className="font-serif italic font-normal"
+                style={{
+                  fontSize: "clamp(28px, 5vw, 48px)",
+                  lineHeight: "1.05",
+                  letterSpacing: "-0.025em",
+                  color: "#E8F2F0",
+                }}
+              >
+                Sistemas que ya habitan.
+              </h2>
+            </header>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              {[
+                {
+                  num: "01",
+                  cliente: "Torre corporativa · CDMX",
+                  titulo: "Acceso inteligente 42 pisos",
+                  desc: "Arquitectura de sistemas de control de acceso con reconocimiento facial, sensores IoT y gestión de flujos en tiempo real para 3,200 ocupantes.",
+                  tags: ["IoT", "Biometría", "n8n", "Supabase"],
+                  img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=640&q=80&fit=crop",
+                  imgPos: "center",
+                },
+                {
+                  num: "02",
+                  cliente: "Planta industrial · Monterrey",
+                  titulo: "Gemelo digital 40,000 m²",
+                  desc: "Digital twin de infraestructura para monitoreo predictivo de maquinaria, alertas tempranas y planificación de mantenimiento con ML en edge.",
+                  tags: ["Digital Twin", "ML Edge", "SCADA", "Cloudflare"],
+                  img: "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=640&q=80&fit=crop",
+                  imgPos: "center 40%",
+                },
+                {
+                  num: "03",
+                  cliente: "Desarrollo residencial · Querétaro",
+                  titulo: "Gestión predictiva de propiedad",
+                  desc: "Sistema de automatización de mantenimiento basado en sensores ambientales, historial de incidencias y modelos de predicción de fallas estructurales.",
+                  tags: ["Automatización", "Sensores", "Dashboard BI"],
+                  img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=640&q=80&fit=crop",
+                  imgPos: "center 30%",
+                },
+              ].map((c) => (
+                <article
+                  key={c.num}
+                  className="group relative overflow-hidden rounded-2xl flex flex-col"
+                  style={{
+                    background: "linear-gradient(180deg, rgba(22,22,30,0.78), rgba(8,8,12,0.94))",
+                    border: "0.5px solid rgba(0,240,255,0.18)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 36px rgba(0,0,0,0.5)",
+                  }}
+                >
+                  {/* Image */}
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ aspectRatio: "16/9" }}
+                  >
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                      style={{
+                        backgroundImage: `url(${c.img})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: c.imgPos,
+                        filter: "grayscale(1) contrast(1.05)",
+                      }}
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0"
+                      style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(8,8,12,0.85) 100%)" }}
+                    />
+                    <span
+                      className="absolute top-3 left-3 font-serif italic text-cyan"
+                      style={{ fontSize: "1rem", letterSpacing: "-0.02em", textShadow: "0 0 12px rgba(0,240,255,0.5)" }}
+                    >
+                      {c.num}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex flex-col gap-3 p-5 flex-1">
+                    <p
+                      className="font-mono uppercase text-bone-dim/60"
+                      style={{ fontSize: "0.48rem", letterSpacing: "0.32em" }}
+                    >
+                      {c.cliente}
+                    </p>
+                    <h3
+                      className="font-serif italic font-normal text-bone"
+                      style={{ fontSize: "clamp(18px, 2vw, 22px)", letterSpacing: "-0.02em", lineHeight: "1.05" }}
+                    >
+                      {c.titulo}
+                    </h3>
+                    <p
+                      className="font-sans font-light text-bone-dim/80"
+                      style={{ fontSize: "clamp(12px, 1.1vw, 13px)", lineHeight: "1.6", fontWeight: 350 }}
+                    >
+                      {c.desc}
+                    </p>
+                    <ul className="flex flex-wrap gap-1.5 mt-auto">
+                      {c.tags.map((t) => (
+                        <li
+                          key={t}
+                          className="font-mono uppercase"
+                          style={{
+                            fontSize: "0.44rem",
+                            letterSpacing: "0.28em",
+                            padding: "0.2rem 0.55rem",
+                            border: "0.5px solid rgba(0,240,255,0.28)",
+                            color: "rgba(0,240,255,0.65)",
+                          }}
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

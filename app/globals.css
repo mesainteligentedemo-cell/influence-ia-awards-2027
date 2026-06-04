@@ -1,24 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* BRAND TOKENS v2 · evidence-based · derived from medusa frame color extraction
-     · 93.81% void · cyan family is the dominant accent · magenta sparingly (rim only) */
-  --color-void: #000000;          /* 93.8% of frame area · primary canvas */
-  --color-deep-teal: #103040;     /* mid sub-rim · the bridge between void and cyan */
-  --color-teal-deep: #002020;     /* ultra-saturated teal · for hairlines on void */
-  --color-cyan: #00F0FF;          /* primary accent · matches frame highlights */
-  --color-cyan-soft: rgba(0, 240, 255, 0.55);
-  --color-cyan-rim: #80E0E0;      /* rim highlight · matches frame data */
-  --color-cyan-pale: #A0F0F0;     /* brightest highlight in frames */
-  /* Bone shifted toward pale-cyan for cohesion with the medusa palette */
-  --color-bone: #E8F2F0;
-  --color-bone-dim: #B5C8C8;
-  --color-dim: #5C6868;
-  --color-line: rgba(232, 242, 240, 0.08);
-  --color-line-strong: rgba(232, 242, 240, 0.22);
-  /* Magenta · KEEP at <2% of UI usage · rim accents only · matches frame reality */
-  --color-magenta: #FF2EC4;
-  --color-magenta-soft: rgba(255, 46, 196, 0.55);
+  /* BRAND TOKENS v3 · ultra-luxury · pure black & white editorial
+     · void black canvas · white as primary accent · silver for depth */
+  --color-void: #000000;
+  --color-deep-teal: #0A0A0A;
+  --color-teal-deep: #111111;
+  --color-cyan: #FFFFFF;          /* primary accent → pure white on void */
+  --color-cyan-soft: rgba(255, 255, 255, 0.55);
+  --color-cyan-rim: #C0C0C0;      /* silver rim */
+  --color-cyan-pale: #E8E8E6;     /* warm near-white */
+  --color-bone: #F5F5F3;          /* warm off-white */
+  --color-bone-dim: #A0A09E;      /* silver-gray */
+  --color-dim: #6A6A68;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+  --color-magenta: #707070;       /* graphite · replaces magenta · structural accent */
+  --color-magenta-soft: rgba(112, 112, 112, 0.55);
 
   --font-serif: var(--font-fraunces), "Times New Roman", Georgia, serif;
   --font-sans: var(--font-geist-sans), -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -51,6 +49,7 @@
     line-height: 1.55;
     min-height: 100vh;
     overflow-x: hidden;
+    overscroll-behavior: none;
     font-feature-settings: "ss01", "ss02";
   }
 
@@ -151,14 +150,14 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  /* Highlight currently focused CTA · cyan ring + scale */
+  /* Highlight currently focused CTA · white ring + scale */
   .is-mirada-focused {
     position: relative;
     z-index: 1;
     box-shadow:
-      0 0 0 2px rgba(0, 240, 255, 0.85),
-      0 0 24px rgba(0, 240, 255, 0.4),
-      0 0 48px rgba(0, 240, 255, 0.2) !important;
+      0 0 0 2px rgba(255, 255, 255, 0.9),
+      0 0 24px rgba(255, 255, 255, 0.25),
+      0 0 48px rgba(255, 255, 255, 0.1) !important;
     transform: scale(1.03);
     transition:
       box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -369,6 +368,11 @@
 .rv-r.is-in {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 768px) {
+  .rv-l { transform: translate3d(-30px, 0, 0); }
+  .rv-r { transform: translate3d(30px, 0, 0); }
 }
 
 .rv-zb {

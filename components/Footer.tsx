@@ -71,7 +71,7 @@ export default function Footer() {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="self-start cursor-none transition-transform duration-500 hover:scale-110"
+        className="self-start cursor-none transition-transform duration-300 hover:scale-110 active:scale-110 active:opacity-70"
         data-cursor-text="Top"
         aria-label="Top"
       >
@@ -102,20 +102,25 @@ export default function Footer() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="font-mono text-[0.55rem] tracking-[0.32em] uppercase text-bone-dim">
-            Marcas
+            Verticales
           </span>
-          <span className="text-[0.9rem] leading-relaxed">
-            <a
-              href="https://victor-ia.com.mx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan hover:opacity-70 transition-opacity"
-            >
-              Influence IA ↗
-            </a>
-            <br />
-            <span className="text-bone-dim/85">Intelligence Arch. · soon</span>
-          </span>
+          <div className="flex flex-col gap-1 text-[0.9rem]">
+            {[
+              ["/arquitectura", "Architecture"],
+              ["/cine", "Cine & Commercials"],
+              ["/ecosistema", "Ecosistema"],
+              ["/executive", "Executive"],
+              ["/ingenieria", "Ingeniería"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className="text-bone-dim/70 hover:text-cyan transition-colors duration-300"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
         <div className="flex flex-col gap-2">
           <span className="font-mono text-[0.55rem] tracking-[0.32em] uppercase text-bone-dim">
@@ -124,7 +129,7 @@ export default function Footer() {
           <span className="text-[0.9rem] leading-relaxed">
             <a
               href="mailto:hello@victor-ia.com.mx"
-              className="text-cyan hover:opacity-70 transition-opacity"
+              className="text-cyan hover:opacity-70 transition-opacity break-all"
             >
               hello@victor-ia.com.mx
             </a>
@@ -142,7 +147,7 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-wrap justify-between items-center gap-4 pt-6 border-t border-line font-mono text-[0.55rem] tracking-[0.28em] uppercase text-dim">
-        <span className="flex-1 min-w-[240px] text-bone-dim/70">
+        <span className="flex-1 min-w-0 text-bone-dim/70">
           Made with · Higgsfield Cinema 3.0 · WebGL · Web Audio · Tone.js · ElevenLabs · GSAP · Lenis
         </span>
         <span>© 2026 VÍCTOR-IA · v3 INTERACTIVE</span>

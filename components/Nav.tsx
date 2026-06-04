@@ -35,7 +35,7 @@ export default function Nav() {
       <div className="flex items-center gap-2">
         <button
           onClick={handleSound}
-          className={`w-[34px] h-[34px] border border-line-strong rounded-full flex items-center justify-center transition-colors duration-300 ${
+          className={`w-[44px] h-[44px] border border-line-strong rounded-full flex items-center justify-center transition-colors duration-300 ${
             soundOn
               ? "border-cyan text-cyan bg-cyan/[0.06]"
               : "text-bone-dim hover:border-cyan hover:text-cyan"
@@ -59,8 +59,8 @@ export default function Nav() {
           </svg>
         </button>
         <a
-          href="#cta"
-          className="font-mono text-[0.55rem] tracking-[0.26em] uppercase text-bone py-2.5 px-4 border border-line-strong rounded-full transition-all duration-300 hover:border-cyan hover:text-cyan hover:bg-cyan/5 font-medium"
+          href="/contacto"
+          className="font-mono text-[0.55rem] tracking-[0.26em] uppercase text-bone py-3 px-4 min-h-[44px] flex items-center border border-line-strong rounded-full transition-all duration-300 hover:border-cyan hover:text-cyan hover:bg-cyan/5 active:border-cyan active:text-cyan active:bg-cyan/5 font-medium"
           data-cursor-text="Hablemos"
         >
           Hablemos

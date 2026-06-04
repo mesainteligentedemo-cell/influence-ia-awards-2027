@@ -49,7 +49,7 @@ export default function ScrollCue() {
       <span
         className="font-mono uppercase font-medium text-cyan tabular-nums"
         style={{
-          fontSize: "clamp(0.45rem, 0.95vw, 0.55rem)",
+          fontSize: "clamp(0.55rem, 0.95vw, 0.6rem)",
           letterSpacing: "0.44em",
           paddingLeft: "0.44em", // optical compensation for the trailing tracking
           textShadow: "0 0 12px rgba(0,240,255,0.4)",

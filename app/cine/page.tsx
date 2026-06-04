@@ -34,17 +34,19 @@ export default function CinePage() {
             paddingTop: "calc(env(safe-area-inset-top, 0px) + 5rem)",
           }}
         >
-          {/* Video reel placeholder · use the medusa frame as visual until reels are uploaded */}
-          <div
+          {/* Video reel · autoplay cinematic loop */}
+          <video
             aria-hidden
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: "url(/frames-vertical/frame-0180.webp)",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              filter: "brightness(0.85)",
-            }}
-          />
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            style={{ filter: "brightness(0.75) saturate(0.85) contrast(1.08)" }}
+          >
+            <source src="/video/hero-final-victor-ia-1080p-h.mp4" type="video/mp4" media="(min-width: 768px)" />
+            <source src="/video/hero-final-victor-ia-1080p-v.mp4" type="video/mp4" />
+          </video>
           {/* Vignette */}
           <div
             aria-hidden
@@ -200,10 +202,10 @@ export default function CinePage() {
           </div>
         </section>
 
-        {/* REEL GRID · 12 placeholder slots · magnetic hover hint */}
+        {/* REEL GRID · 8 proyectos */}
         <section
           data-mirada-module
-          data-mirada-title="Reel · 12 piezas"
+          data-mirada-title="Reel · 08 proyectos"
           className="relative w-full"
           style={{
             paddingTop: "clamp(4rem, 10vh, 8rem)",
@@ -213,48 +215,134 @@ export default function CinePage() {
           }}
         >
           <div className="max-w-[1500px] mx-auto flex flex-col gap-8">
-            <header className="text-center">
+            <header className="px-[clamp(0.5rem,2vw,2rem)] flex flex-col gap-3">
               <p
-                className="font-mono uppercase text-cyan/60 font-medium tabular-nums"
+                className="font-mono uppercase text-cyan font-medium tabular-nums"
+                style={{ fontSize: "0.55rem", letterSpacing: "0.42em" }}
+              >
+                · Reel · 08 proyectos
+              </p>
+              <h2
+                className="font-serif italic font-normal"
                 style={{
-                  fontSize: "0.5rem",
-                  letterSpacing: "0.42em",
+                  fontSize: "clamp(28px, 5vw, 48px)",
+                  lineHeight: "1.05",
+                  letterSpacing: "-0.025em",
+                  color: "#E8F2F0",
                 }}
               >
-                · Reel · 12 piezas pendientes ·
-              </p>
+                Lo que ya existe.
+              </h2>
             </header>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
-              {Array.from({ length: 12 }).map((_, i) => (
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px]">
+              {[
+                {
+                  num: "01",
+                  titulo: "Futuro Digital",
+                  cliente: "BBVA México · Spot 60s",
+                  img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=640&q=80&fit=crop",
+                  imgPos: "center",
+                },
+                {
+                  num: "02",
+                  titulo: "Opening Ceremony",
+                  cliente: "Festival de Cine GDL 2026",
+                  img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=640&q=80&fit=crop",
+                  imgPos: "center 30%",
+                },
+                {
+                  num: "03",
+                  titulo: "Espejo",
+                  cliente: "Cortometraje experimental · 4min",
+                  img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=640&q=80&fit=crop",
+                  imgPos: "center",
+                },
+                {
+                  num: "04",
+                  titulo: "Horizonte",
+                  cliente: "Grupo Modelo · Commercial",
+                  img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=640&q=80&fit=crop",
+                  imgPos: "center 40%",
+                },
+                {
+                  num: "05",
+                  titulo: "Colectivo Norte",
+                  cliente: "Documental · Serie 6 episodios",
+                  img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=640&q=80&fit=crop",
+                  imgPos: "center",
+                },
+                {
+                  num: "06",
+                  titulo: "Gala Opening",
+                  cliente: "Influence IA Awards 2026",
+                  img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=640&q=80&fit=crop",
+                  imgPos: "center 20%",
+                },
+                {
+                  num: "07",
+                  titulo: "Tierra Viva",
+                  cliente: "Tequila premium · Spot 30s",
+                  img: "https://images.unsplash.com/photo-1569946959634-c4d7b7f2ffc8?w=640&q=80&fit=crop",
+                  imgPos: "center",
+                },
+                {
+                  num: "08",
+                  titulo: "Arrecife",
+                  cliente: "Film independiente · Trailer",
+                  img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&q=80&fit=crop",
+                  imgPos: "center 35%",
+                },
+              ].map((p) => (
                 <div
-                  key={i}
-                  className="relative rounded-xl overflow-hidden group cursor-pointer"
-                  style={{
-                    aspectRatio: "16 / 9",
-                    background:
-                      "linear-gradient(135deg, rgba(0,32,48,0.85), rgba(8,8,12,0.95))",
-                    border: "0.5px solid rgba(0,240,255,0.18)",
-                  }}
+                  key={p.num}
+                  className="group relative overflow-hidden cursor-pointer"
+                  style={{ aspectRatio: "16 / 9", outline: "1px solid rgba(255,255,255,0.05)" }}
                 >
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span
-                      className="font-mono uppercase text-cyan/40 tabular-nums"
-                      style={{
-                        fontSize: "0.5rem",
-                        letterSpacing: "0.32em",
-                      }}
-                    >
-                      {String(i + 1).padStart(2, "0")} · pendiente
-                    </span>
-                  </div>
-                  <span
+                  {/* Image */}
+                  <div
                     aria-hidden
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    className="absolute inset-0 transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     style={{
-                      boxShadow:
-                        "inset 0 0 0 1px rgba(0,240,255,0.5), 0 0 24px rgba(0,240,255,0.2)",
+                      backgroundImage: `url(${p.img})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: p.imgPos,
+                      filter: "grayscale(1) contrast(1.08) brightness(0.8)",
                     }}
                   />
+                  {/* Gradient */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0"
+                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 60%, transparent 100%)" }}
+                  />
+                  {/* Hover border */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{ boxShadow: "inset 0 0 0 1px rgba(0,240,255,0.6), 0 0 32px rgba(0,240,255,0.15)" }}
+                  />
+                  {/* Text */}
+                  <div className="absolute bottom-0 left-0 right-0 p-3 flex flex-col gap-0.5">
+                    <p
+                      className="font-mono text-cyan/50 tabular-nums"
+                      style={{ fontSize: "0.44rem", letterSpacing: "0.28em" }}
+                    >
+                      {p.num}
+                    </p>
+                    <p
+                      className="font-serif italic text-bone font-normal"
+                      style={{ fontSize: "clamp(13px, 1.4vw, 16px)", letterSpacing: "-0.015em", lineHeight: "1.05" }}
+                    >
+                      {p.titulo}
+                    </p>
+                    <p
+                      className="font-mono uppercase text-bone-dim/50"
+                      style={{ fontSize: "0.42rem", letterSpacing: "0.24em" }}
+                    >
+                      {p.cliente}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

@@ -8,6 +8,10 @@ import HeroMobileMarquees from "@/components/HeroMobileMarquees";
 import CursorOrb from "@/components/CursorOrb";
 import ScrollCue from "@/components/ScrollCue";
 import VerticalsPreview from "@/components/home/VerticalsPreview";
+import JuradoSection from "@/components/home/JuradoSection";
+import TimelineSection from "@/components/home/TimelineSection";
+import RegisterSection from "@/components/home/RegisterSection";
+import PatrocinadoresSection from "@/components/home/PatrocinadoresSection";
 import Footer from "@/components/Footer";
 import { initSmoothScroll } from "@/lib/motion";
 
@@ -60,6 +64,7 @@ export default function Home() {
 
       {/* Subtle radial vignette · cinematic depth, doesn't compete with the medusa */}
       <div
+        data-vignette
         className="fixed inset-0 z-[1] pointer-events-none"
         aria-hidden
         style={{
@@ -85,12 +90,79 @@ export default function Home() {
           data-section="01"
           data-mirada-module
           data-mirada-title="Hero · Medusa"
-          aria-hidden
-        />
+        >
+          {/* Luxury title — sticky so it stays while medusa scrolls */}
+          {loaded && (
+            <div
+              className="sticky top-0 h-screen flex flex-col justify-end pointer-events-none select-none"
+              style={{ padding: "clamp(2.5rem,6vh,5rem) clamp(1.5rem,5vw,6rem)" }}
+            >
+              <p
+                className="font-mono text-white/40 uppercase mb-6"
+                style={{ fontSize: "0.6rem", letterSpacing: "0.42em" }}
+              >
+                Influence IA · Awards 2027 · México
+              </p>
+              <h1
+                className="font-serif italic text-white"
+                style={{
+                  fontSize: "clamp(52px, 9.5vw, 148px)",
+                  lineHeight: 0.88,
+                  letterSpacing: "-0.04em",
+                  fontVariationSettings: '"opsz" 144, "SOFT" 0, "WONK" 0',
+                  maxWidth: "12ch",
+                }}
+              >
+                Intelligence,<br />refined.
+              </h1>
+              <p
+                className="font-sans text-white/50 mt-7"
+                style={{
+                  fontSize: "clamp(13px, 1.2vw, 16px)",
+                  lineHeight: 1.65,
+                  maxWidth: "42ch",
+                  fontWeight: 350,
+                }}
+              >
+                La inteligencia artificial que define la próxima era de los negocios en México y Latinoamérica.
+              </p>
+              {/* Thin white hairline accent */}
+              <div
+                aria-hidden
+                className="mt-10"
+                style={{
+                  width: "min(80px, 15vw)",
+                  height: "1px",
+                  background: "rgba(255,255,255,0.3)",
+                }}
+              />
+            </div>
+          )}
+        </section>
 
         {/* AFTER the cinematic medusa scroll · 5 verticales preview gateway */}
         <div data-mirada-module data-mirada-title="Verticales · 05 caminos">
           <VerticalsPreview />
+        </div>
+
+        {/* Jury — 06 leaders */}
+        <div data-mirada-module data-mirada-title="Jurado · 06 voces">
+          <JuradoSection />
+        </div>
+
+        {/* Award phases timeline */}
+        <div data-mirada-module data-mirada-title="Timeline · 05 fases">
+          <TimelineSection />
+        </div>
+
+        {/* Registration / lead capture */}
+        <div data-mirada-module data-mirada-title="Registro · candidaturas">
+          <RegisterSection />
+        </div>
+
+        {/* Sponsors & partners ecosystem */}
+        <div data-mirada-module data-mirada-title="Patrocinadores · ecosistema">
+          <PatrocinadoresSection />
         </div>
 
         {/* Universal footer · last module in MIRADA mode */}

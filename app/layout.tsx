@@ -6,6 +6,7 @@ import "./globals.css";
 import { ModeProvider } from "@/components/modes/ModeProvider";
 import GazeOrchestrator from "@/components/modes/gaze/GazeOrchestrator";
 import VoiceOrchestrator from "@/components/modes/voice/VoiceOrchestrator";
+import { HealthMonitorInit } from "@/components/HealthMonitorInit";
 
 // Fraunces · variable italic display · luxury editorial
 // opsz axis lets it look soft at small sizes, dramatic at huge sizes
@@ -18,20 +19,20 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Víctor·IA — Studio of impossible systems",
+  title: "Influence IA Awards 2027 — El reconocimiento de la inteligencia artificial en LATAM",
   description:
-    "Agencia UX/UI multi-sensorial · AI agents, automation, immersive web, AI video, custom software. Studio en Playa del Carmen, México.",
-  metadataBase: new URL("https://victor-ia.com.mx"),
+    "Los premios que reconocen a los líderes que están usando inteligencia artificial para transformar los negocios en México y Latinoamérica. Gala · Ciudad de México · Junio 2027.",
+  metadataBase: new URL("https://influence-ia-awards-2027.vercel.app"),
   openGraph: {
-    title: "Víctor·IA — Studio of impossible systems",
-    description: "Agencia UX/UI multi-sensorial · sound, voice, biometric experiences.",
+    title: "Influence IA Awards 2027",
+    description: "El reconocimiento de la inteligencia artificial en LATAM. Gala · Ciudad de México · Junio 2027.",
     type: "website",
     locale: "es_MX",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Víctor·IA",
-    description: "Studio of impossible systems.",
+    title: "Influence IA Awards 2027",
+    description: "El reconocimiento de la inteligencia artificial en LATAM.",
   },
   robots: { index: true, follow: true },
 };
@@ -55,6 +56,7 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} ${fraunces.variable}`}
     >
       <body>
+        <script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="influence-ia-awards-2027" />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:bg-cyan focus:text-black focus:px-4 focus:py-2 focus:rounded"
@@ -67,6 +69,8 @@ export default function RootLayout({
           <GazeOrchestrator />
           {/* MODO VOZ · STT + LLM intent + TTS · spans every route */}
           <VoiceOrchestrator />
+          {/* Health Monitoring · starts on app load */}
+          <HealthMonitorInit />
         </ModeProvider>
       </body>
     </html>

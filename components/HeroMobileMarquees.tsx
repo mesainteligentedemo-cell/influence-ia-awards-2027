@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import * as Tone from "tone";
+import type * as Tone from "tone";
 import ExperienceTutorial from "./ExperienceTutorial";
 
 /**
@@ -43,6 +43,7 @@ export default function HeroMobileMarquees() {
 
     // Futuristic swoosh
     try {
+      const Tone = await import("tone");
       await Tone.start();
 
       if (!clickReverbRef.current) {
@@ -167,7 +168,7 @@ export default function HeroMobileMarquees() {
         style={{
           gap: "clamp(0.85rem, 1.8vw, 1.2rem)",
           // Generous padding for touch target without visual chrome
-          padding: "clamp(0.5rem, 1.2vw, 0.8rem) clamp(0.6rem, 1.6vw, 1rem)",
+          padding: "clamp(0.75rem, 1.2vw, 0.8rem) clamp(0.6rem, 1.6vw, 1rem)",
           transform: clicked ? "scale(0.97)" : "scale(1)",
           transition: "transform 280ms cubic-bezier(0.16,1,0.3,1)",
         }}

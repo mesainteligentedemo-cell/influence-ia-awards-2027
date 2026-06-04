@@ -130,8 +130,8 @@ export default function ExperienceTutorial({ onSelect, onClose }: Props) {
         style={{
           top: "calc(env(safe-area-inset-top, 0px) + 1.25rem)",
           right: "calc(env(safe-area-inset-right, 0px) + 1.25rem)",
-          width: "clamp(36px, 4vw, 44px)",
-          height: "clamp(36px, 4vw, 44px)",
+          width: "clamp(44px, 4vw, 48px)",
+          height: "clamp(44px, 4vw, 48px)",
           background: "rgba(8, 8, 12, 0.6)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
@@ -190,8 +190,8 @@ export default function ExperienceTutorial({ onSelect, onClose }: Props) {
             <p
               className="font-mono uppercase tabular-nums text-cyan font-medium"
               style={{
-                fontSize: "clamp(0.5rem, 1.05vw, 0.58rem)",
-                letterSpacing: "0.42em",
+                fontSize: "clamp(0.6rem, 1.05vw, 0.65rem)",
+                letterSpacing: "0.38em",
               }}
             >
               Antes de empezar · 03 modos · elige uno
@@ -342,12 +342,14 @@ export default function ExperienceTutorial({ onSelect, onClose }: Props) {
             <button
               type="button"
               onClick={handleClose}
-              className="font-serif italic text-cyan hover:text-bone transition-colors duration-300 normal-case"
+              className="font-serif italic text-cyan hover:text-bone active:opacity-70 transition-colors duration-300 normal-case inline-flex items-center justify-center"
               style={{
-                fontSize: "clamp(0.7rem, 1.4vw, 0.78rem)",
+                fontSize: "clamp(0.82rem, 1.4vw, 0.9rem)",
                 letterSpacing: "0",
                 textTransform: "none",
                 marginLeft: "0.4rem",
+                minHeight: "44px",
+                minWidth: "44px",
               }}
             >
               Salir.
@@ -394,8 +396,8 @@ function OptionCard({
         border: "0.5px solid rgba(0,240,255,0.18)",
         boxShadow:
           "inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 36px rgba(0,0,0,0.5), 0 0 28px rgba(0,240,255,0.08)",
-        backdropFilter: "blur(14px) saturate(1.15)",
-        WebkitBackdropFilter: "blur(14px) saturate(1.15)",
+        backdropFilter: "blur(8px) saturate(1.1)",
+        WebkitBackdropFilter: "blur(8px) saturate(1.1)",
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(20px)",
         transition:
@@ -464,8 +466,8 @@ function OptionCard({
         <p
           className="font-mono uppercase text-bone-dim/85 font-medium"
           style={{
-            fontSize: "clamp(0.5rem, 1vw, 0.6rem)",
-            letterSpacing: "0.24em",
+            fontSize: "clamp(0.62rem, 1vw, 0.7rem)",
+            letterSpacing: "0.22em",
             lineHeight: "1.55",
           }}
         >

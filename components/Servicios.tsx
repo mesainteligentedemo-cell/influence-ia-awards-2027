@@ -63,9 +63,9 @@ function ServicioCard({ num, name, desc, size = "sm", featured, demoLabel }: Ser
 
   const sizeClass =
     size === "xl"
-      ? "lg:col-span-2 lg:row-span-2"
+      ? "col-span-2 lg:col-span-2 lg:row-span-2"
       : size === "lg"
-        ? "lg:col-span-2"
+        ? "col-span-2 lg:col-span-2"
         : "";
 
   return (
